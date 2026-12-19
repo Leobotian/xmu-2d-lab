@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站管理 · XMU 2D LAB</title><link rel="icon" href="/assets/xmu-crest.png"><link rel="stylesheet" href="/admin.css"><script defer src="/admin.js"></script></head>
+<body>
+<section id="login">
+ <div class="loginbox">
+  <a class="brand" href="/"><img src="/assets/xmu-crest.png" alt="">XMU 2D LAB</a>
+  <h1>网站管理</h1><p id="identity">正在核对登录账号…</p>
+  <form id="signin"><label>管理员 ID<input id="alias" autocomplete="username" pattern="[A-Za-z0-9_\-]{2,40}" placeholder="输入站长分配的 ID" required></label>
+  <button id="enter" class="primary" disabled>登录管理端</button></form>
+  <p id="problem" role="alert"></p>
+  <div class="between"><a href="/">返回首页</a><a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">切换账号</a></div>
+ </div>
+</section>
+<div id="workspace" hidden>
+ <aside><a class="brand" href="/" target="_blank" rel="noopener"><img src="/assets/xmu-crest.png" alt="">XMU 2D LAB</a>
+ <nav id="menu"></nav>
+ <div class="profile"><span id="user"></span><button id="logout">退出管理</button></div></aside>
+ <main><header><div><span id="version"></span><span id="status" role="status"></span></div><div class="actions">
+ <button id="discard" hidden>撤销草稿</button><button id="preview">预览</button><button id="publish" class="primary">发布到网站</button></div></header>
+ <section id="editor"></section></main>
+</div>
+<dialog id="viewer"><div class="between"><strong>草稿预览</strong><button id="close">关闭预览</button></div><iframe title="网站预览"></iframe></dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>

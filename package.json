@@ -1,0 +1,1 @@
+{"name":"xmu-2d-lab","type":"module","private":true,"scripts":{"build":"node build.mjs","test":"node --experimental-sqlite test.mjs"}}
