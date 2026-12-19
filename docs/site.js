@@ -25,11 +25,15 @@ function back(href, title) {
   return '<a class="back" href="' + href + '"><span aria-hidden="true">‹</span> 返回' + title + '</a>';
 }
 
+function directionName(item) {
+  return '<span class="direction-name" lang="en"><span class="direction-number">' + item.number + '</span><span>' + item.en + '</span></span>';
+}
+
 function researchCards() {
   return '<div class="research-grid">' + research.map(item =>
     '<a class="research-card" href="#/research/' + item.id + '">' +
-      '<div class="card-image"><img loading="lazy" width="766" height="510" src="' + item.photo + '" alt=""></div>' +
-      '<div class="research-copy">' + label(item.en) + '<h3>' + item.short + '</h3><p>' + item.intro +
+      '<div class="card-image"><img loading="lazy" width="1122" height="698" src="' + item.photo + '?v=13" alt=""></div>' +
+      '<div class="research-copy">' + label(directionName(item)) + '<h3>' + item.short + '</h3><p>' + item.intro +
       '</p><span class="card-more" aria-hidden="true">＋</span></div></a>'
   ).join('') + '</div><p class="image-note">研究配图为概念示意</p>';
 }
@@ -87,15 +91,15 @@ function projectRows() {
     '<span class="row-icon" aria-hidden="true">＋</span></a>').join('') + '</div>';
 }
 
-const reelURL='./assets/elements.mp4?v=9';
-const reelEnd='./assets/reel-end.webp';
-const reelStart='./assets/start.webp';
+const reelURL='./assets/elements.mp4?v=13';
+const reelEnd='./assets/reel-end.webp?v=13';
+const reelStart='./assets/start.webp?v=13';
 const filmCover='./assets/group-cover.webp';
 const groupFilm='./assets/group-film.mp4';
 function reelSection(){
-  return `<section class="reel" aria-label="二维材料的多样性">
+  return `<section class="reel" aria-label="化学气相沉积系统演示">
     <div class="reel-stage">
-      <img class="reel-end" alt="超过 200 种二维材料" src="${reelEnd}">
+      <img class="reel-end" alt="化学气相沉积系统的管式炉、样品架与真空系统" src="${reelEnd}">
       <video muted playsinline disablepictureinpicture preload="auto" poster="${reelStart}" src="${reelURL}" aria-hidden="true"></video>
       <button type="button" class="reel-play" hidden>播放短片</button>
     </div>
@@ -152,10 +156,10 @@ function bindFilms(){
 function labSection() {
   return `<section id="ai-lab" class="lab-section section">
     <div class="shell">
-      ${sectionTitle('INTERACTIVE LAB TOUR', copy.lab, more(labURL, '独立打开全景'))}
+      ${sectionTitle('INTERACTIVE LAB TOUR', copy.lab, more(labURL+'?v=13', '独立打开全景'))}
       <p class="lab-description">${copy.labIntro}</p>
       <div class="lab-frame-wrap">
-        <iframe class="lab-frame" sandbox="allow-scripts allow-pointer-lock${copy.labFile?'':' allow-downloads'}" src="${labURL}?embedded=1" title="XMU 2D AI LAB 三维实验室导览" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <iframe class="lab-frame" sandbox="allow-scripts allow-pointer-lock" src="${labURL}?embedded=1&v=13" title="XMU 2D AI LAB 三维实验室导览" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
       </div>
     </div>
   </section>`;
@@ -222,12 +226,13 @@ function researchPage(subpage) {
       '</h2><p>' + item.body + '</p><div class="source-stack">' + sourceLink('#/research/' + item.id, '查看研究方向') +
       sourceLink(item.projectSource, '查看原项目页面') + '</div></article>').join('') + '</div></div>';
   }
-  const item = research.find(entry => entry.id === subpage);
+  const aliases = {wafer:'growth','deep-uv':'optoelectronics','direct-growth':'optoelectronics'};
+  const item = research.find(entry => entry.id === (aliases[subpage] || subpage));
   if (item) {
     return '<div class="shell inner">' + back('#/research', '研究方向') + '<div class="detail-grid"><article>' +
-      pageTitle(item.en, item.title, item.intro) + '<div class="prose"><p>' + item.body + '</p><h2>重点研究</h2>' +
+      pageTitle(directionName(item), item.title, item.intro) + '<div class="prose"><p>' + item.body + '</p><h2>重点研究</h2>' +
       listOf(item.topics) + '<div class="source-stack">' + sourceLink(item.source) + sourceLink(item.projectSource, '原站科研项目') +
-      '</div></div></article><figure class="detail-image"><img src="' + item.photo + '" alt="' + (item.caption||item.short) + '"><figcaption>'+(item.caption||'研究方向概念示意')+'</figcaption></figure></div></div>';
+      '</div></div></article><figure class="detail-image"><img src="' + item.photo + '?v=13" alt="' + (item.caption||item.short) + '"><figcaption>'+(item.caption||'研究方向概念示意')+'</figcaption></figure></div></div>';
   }
   if (subpage) return missingPage();
   return '<div class="shell inner">' + pageTitle('RESEARCH', '研究方向', copy.researchIntro) +

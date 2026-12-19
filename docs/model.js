@@ -18,7 +18,7 @@ const categories={'助理教授':'Assistant professors','博士后':'Postdoctora
 const groups=[...new Set([...Object.keys(categories),...members.map(m=>m.group)])]
   .map(name=>({name,en:categories[name]||'People',people:members.filter(p=>p.group===name)})).filter(g=>g.people.length);
 const investigators=[leader,coLeader];
-const projects=research.filter(r=>r.project);
+const projects=sanitized(rawSite.projects);
 const schoolLabel=p=>p.school==='物理科学与技术学院'?'物理学院':p.school||'';
 document.addEventListener('error',e=>{
   const img=e.target;
