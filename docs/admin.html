@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://*.workers.dev; img-src 'self' blob:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>内容管理 · XMU 2D LAB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172943;font:15px/1.65 system-ui,sans-serif}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#10294d;color:white;padding:18px 5vw;letter-spacing:.06em}a{color:inherit}header strong{margin-right:auto}main{max-width:1190px;margin:4vh auto;padding:0 20px}form,article,aside{background:white;border:1px solid #dde4ed;border-radius:16px;padding:clamp(16px,3vw,36px)}form{max-width:510px;margin:10vh auto 1rem}aside{padding:12px}h1,h2{margin:0 0 16px}p,small{color:#51637d}button,input,select,textarea{font:inherit;border:1px solid #ccd6e6;background:white;color:#173865;border-radius:8px;padding:9px 13px;max-width:100%}button{cursor:pointer}button:hover{background:#edf3ff}button.primary,button.active{background:#1753ba;color:white;border-color:transparent}button:disabled{opacity:.5;cursor:wait}input,textarea,select{width:100%;display:block;margin:5px 0 14px}textarea{resize:vertical}label{display:block;font-weight:600}label input,label textarea{font-weight:400}aside button{text-align:left;display:block;width:100%;border:none;margin-bottom:3px}#layout{display:grid;grid-template-columns:205px minmax(0,1fr);align-items:start;gap:20px}#status{padding:10px;color:#144c90;white-space:pre-wrap;overflow-wrap:anywhere}footer{position:sticky;bottom:0;background:#f3f5f9;padding:12px 0;box-shadow:0 -5px 20px #10294d0a}footer span{margin-right:auto}img{max-height:160px;max-width:100%}.field{border-top:1px solid #e7ebf0;padding-top:14px;margin-top:14px}.en{color:#375c93;font-size:14px}.danger{color:#ab3328}#status:empty{display:none}#status:not(:empty){background:#e5efff;border-radius:8px;margin:12px 0}
+@media(max-width:740px){#layout{display:block}aside{display:flex;overflow:auto;margin-bottom:15px}aside button{white-space:nowrap;width:auto}footer{gap:5px}}
+.pv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.pv-cards div{background:#f1f6ff;border-radius:14px;padding:18px;color:#34567c}
+.pv-cards strong{display:block;font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;color:#12459c}
+.pv-plot{overflow:auto}.pv-plot svg{display:block;width:100%;min-width:510px}.pv-plot circle:focus,.pv-plot circle:hover{stroke:#132b55;stroke-width:4px}
+.pv-tip{color:#1054af;font-weight:600;margin-top:16px}.pv-table{width:100%;text-align:right}.pv-table th{text-align:left}
+</style>
+<header><strong>XMU 2D LAB　/　内容管理</strong><a href="./" target="_blank" rel="noopener">查看官网 ↗</a><button hidden id="logout">退出登录</button></header>
+<main>
+<form id="login"><small>GITHUB PAGES</small><h1>管理员登录</h1>
+<label>GitHub 仓库<input required id="repo" value="dengbuliduo-222/xmu-2d-lab" pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+"></label>
+<label>发布分支<input required id="branch" value="main" pattern="[A-Za-z0-9_.\-]+"></label>
+<label>GitHub 细粒度访问令牌<input id="key" required type="password" autocomplete="off" placeholder="github_pat_…"></label>
+<p>请仅授权目标仓库的 Contents 读写权限。令牌仅用于本页与 GitHub 通信，刷新或退出后需重新输入。</p>
+<button class="primary">登录并读取最新版本</button>　<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建令牌 ↗</a></form>
+<div id="status" role="status"></div>
+<section hidden id="work"><div id="layout"><aside></aside><article><h2></h2><div id="tools"></div><div id="fields"></div></article></div>
+<footer><span id="identity"></span><button id="backup">导出内容 JSON</button><button class="primary" id="publish">发布到 GitHub</button></footer></section>
+</main><script src="metrics.js"></script><script src="dashboard.js"></script><script src="admin.js?v=15"></script></html>

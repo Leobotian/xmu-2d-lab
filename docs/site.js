@@ -47,7 +47,7 @@ function paperRows(items) {
 }
 
 function leaderCard() {
-  return investigators.map(investigatorCard).join('');
+  return [leader].map(investigatorCard).join('');
 }
 function investigatorCard(leader) {
   return '<div class="leader-card"><div class="leader-mark"><img src="' + leader.photo + '" alt="' + leader.name + '" loading="lazy"></div>' +
@@ -110,13 +110,13 @@ function filmSection(){
     <div class="shell cinema">
       <header class="cinema-intro">
         <p class="eyebrow">LAB FILM</p>
-        <h2 id="film-heading">${copy.filmTitle||'课题组视频'}</h2>
+        <h2 id="film-heading">${copy.filmTitle||'AI自主实验室'}</h2>
         <p class="film-caption">${copy.filmCaption||''}</p>
         <span class="film-time" hidden></span>
       </header>
       <div class="film-screen">
-        <video playsinline preload="metadata" aria-label="${copy.filmCaption||copy.filmTitle||'课题组视频'}" ${copy.filmFile?'':'poster="'+filmCover+'"'} src="${copy.filmFile||groupFilm}"></video>
-        <button class="film-play" aria-label="播放课题组视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.4a1 1 0 0 1 1.52-.85l12.2 7.6a1 1 0 0 1 0 1.7l-12.2 7.6A1 1 0 0 1 6 19.6z"/></svg></button>
+        <video playsinline preload="metadata" aria-label="${copy.filmCaption||copy.filmTitle||'AI自主实验室'}" ${copy.filmFile?'':'poster="'+filmCover+'"'} src="${copy.filmFile||groupFilm}"></video>
+        <button class="film-play" aria-label="播放AI自主实验室"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.4a1 1 0 0 1 1.52-.85l12.2 7.6a1 1 0 0 1 0 1.7l-12.2 7.6A1 1 0 0 1 6 19.6z"/></svg></button>
         <p class="film-error" hidden>无法播放视频，请刷新页面或更换浏览器。</p>
       </div>
     </div>
@@ -156,10 +156,10 @@ function bindFilms(){
 function labSection() {
   return `<section id="ai-lab" class="lab-section section">
     <div class="shell">
-      ${sectionTitle('INTERACTIVE LAB TOUR', copy.lab, more(labURL+'?v=13', '独立打开全景'))}
+      ${sectionTitle('INTERACTIVE LAB TOUR', copy.lab, more(labURL+'?lang='+lang, '独立打开全景'))}
       <p class="lab-description">${copy.labIntro}</p>
       <div class="lab-frame-wrap">
-        <iframe class="lab-frame" sandbox="allow-scripts allow-pointer-lock" src="${labURL}?embedded=1&v=13" title="XMU 2D AI LAB 三维实验室导览" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <iframe class="lab-frame" sandbox="allow-scripts allow-pointer-lock" src="${labURL}?embedded=1&lang=${lang}" title="XMU 2D AI LAB 三维实验室导览" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
       </div>
     </div>
   </section>`;
@@ -174,7 +174,6 @@ function homePage() {
       <p class="hero-description">${copy.description}</p>
       <div class="hero-links">
         <a class="primary" href="#/research">${copy.primary}</a>
-        <a class="hero-secondary" href="#ai-lab">${copy.secondary}</a>
       </div>
     </div></div>
     <figure class="atomic-scene">
@@ -196,20 +195,21 @@ function homePage() {
         </div>
         <div class="home-papers">
           ${sectionTitle('PUBLICATIONS', copy.outputs, more('#/results', '进入论文库'))}
-          ${paperRows(papers.slice(0, 6))}
+          ${paperRows(papers.filter(p=>p.featured>0).sort((a,b)=>a.featured-b.featured))}
         </div>
       </div>
     </div>
   </section>
+  ${filmSection()}
+  ${labSection()}
   <section class="section shell">
     ${sectionTitle('RESEARCH PROJECTS', copy.projects, more('#/research/projects', '项目详情'))}
     ${projectRows()}
   </section>
-  ${filmSection()}
-  ${labSection()}
   <section class="section shell home-team">
     ${sectionTitle('PEOPLE', copy.people, more('#/team', '团队介绍'))}
     ${peopleGroups()}
+    ${lifeSection()}
   </section>
   <section class="section collaborators-section">
     <div class="shell">
@@ -245,11 +245,11 @@ function teamPage(subpage) {
   if (leader) {
     const materials=leader===coLeader;
     const email=materials?leader.email:links.email;
-    return '<div class="shell inner">' + back('#/team', copy.people) + pageTitle('PRINCIPAL INVESTIGATOR', leader.name+' <span lang="en">'+leader.en+'</span>', leader.role+' · 厦门大学'+leader.school) +
+    return '<div class="shell inner">' + back('#/team', copy.people) + pageTitle(materials?'PROFESSOR':'PRINCIPAL INVESTIGATOR', leader.name+' <span class="duplicate-name" lang="en">'+leader.en+'</span>', leader.role+(lang==='en'?' · Xiamen University · ':' · 厦门大学')+leader.school) +
       '<div class="detail-grid"><article class="prose">' + leader.bio.map(paragraph => '<p>' + paragraph + '</p>').join('') +
       '<h2>教育与工作经历</h2><dl class="history">' + leader.history.map(([years, position]) =>
         '<div><dt>' + years + '</dt><dd>' + position + '</dd></div>').join('') +
-      '</dl><div class="source-stack">' + sourceLink(leader.source, '课题组导师页面') + (materials?sourceLink(links.materials,'厦大材料学院主页'):sourceLink(links.physics,'厦大物理学系主页')) +
+      '</dl><div class="source-stack">' + sourceLink(leader.source,'学院主页') +
       '</div></article><aside class="contact-panel"><img class="profile-photo" src="' + leader.photo + '" alt="' + leader.name + '"><h2>联系方式</h2><a href="mailto:' + email +
       '">' + email + '</a><p>' + (materials?'厦门大学'+leader.school:copy.address) + '</p></aside></div></div>';
   }
@@ -266,10 +266,10 @@ function teamPage(subpage) {
       (person.topic?'<h2>研究方向</h2><p>'+person.topic+'</p>':'')+
       (person.bio?'<h2>个人简介</h2><p>'+person.bio+'</p>':'')+
       (person.education?'<h2>教育经历</h2><p>'+person.education+'</p>':'')+
-      sourceLink(person.source,'个人主页')+'</article></div></div>';
+      (!group?sourceLink(person.source,'个人主页'):person.group.includes('教授')?sourceLink(person.source,'学院主页'):'')+'</article></div></div>';
   }
   return '<div class="shell inner">' + pageTitle('PEOPLE', copy.people) + leaderCard() +
-    peopleGroups() + '<section class="team-group">' + sectionTitle('COLLABORATORS', '主要合作者') +
+    peopleGroups() + lifeSection() + '<section class="team-group">' + sectionTitle('COLLABORATORS', copy.friends) +
     collaboratorGrid() + '</section><div class="source-stack team-sources">' + sourceLink(links.team, '物理学院团队') + sourceLink(links.materialsTeam, '材料学院团队') +
     sourceLink(links.overview, '物理学院团队总览') + sourceLink('#/team/' + archivedMember.id, '早期成员记录') + '</div></div>';
 }
@@ -342,9 +342,9 @@ function resultsPage(tab, paperId) {
   }
   if (tab && tab !== 'awards') return missingPage();
   if (!tab) return libraryPage();
-  return '<div class="shell inner">' + pageTitle('RESEARCH OUTPUT', '科研成果') +
+  return '<div class="shell inner">' + pageTitle('RESEARCH OUTPUT', '论文成果') +
     tabs([['#/results', '论文库', 'papers'], ['#/results/awards', '获奖信息', 'awards']], 'awards', '成果分类') +
-    '<div class="empty"><h2>暂无获奖条目</h2><p>厦大原站的获奖栏目当前未列出条目。</p>' +
+    '<div class="empty"><h2>暂无获奖条目</h2><p></p>' +
     sourceLink(links.awards, '访问原站获奖栏目') + '</div></div>';
 }
 
@@ -358,7 +358,7 @@ function newsPage(tab,item) {
     return '<div class="shell inner">'+back('#/news/'+tab,labels[tab])+'<article>'+
       pageTitle(n.kind==='notices'?'LAB NOTICE':'LAB NEWS',n.title)+'<div class="prose">'+date(n.date)+
       (n.photo?'<img class="news-photo" alt="" src="'+n.photo+'">':'')+'<p>'+n.body+'</p><div class="source-stack">'+
-      (item==='recruitment'?sourceLink('#/join','查看申请方式'):'')+sourceLink(n.source,'阅读原文')+'</div></div></article></div>';
+      (item==='recruitment'?sourceLink('#/join','查看申请方式'):'')+(n.kind==='notices'?'':sourceLink(n.source,'阅读原文'))+'</div></div></article></div>';
   }
   return '<div class="shell inner">'+pageTitle('LAB NEWS','新闻与公告')+tabs([
     ['#/news','全部动态',''],['#/news/updates','新闻资讯','updates'],['#/news/notices','通知公告','notices']
@@ -370,7 +370,7 @@ function joinPage() {
     '<div class="detail-grid"><article class="prose join-prose"><h2>研究生招收方向</h2><p>' + copy.disciplines + '</p>' +
     '<h2>欢迎具备这些研究背景</h2>' + listOf(recruitment.fields) + '<h2>优先考虑的经验</h2>' + listOf(recruitment.preferred) +
     '<h2>博士后待遇</h2>' + listOf(recruitment.benefits) + '<h2>申请材料</h2>' + listOf(recruitment.documents) +
-    '<p>请在邮件主题注明申请类别。</p>' + listOf(recruitment.subjects) + sourceLink(links.join, '查看原站招募详情') +
+    '<p>请在邮件主题注明申请类别。</p>' + listOf(recruitment.subjects) +
     '</article><aside class="contact-panel"><h2>提交申请</h2><p>将申请材料发送给课题组。</p><a class="primary" href="mailto:' +
     links.email + '">发送申请邮件</a><a class="email-link" href="mailto:' + links.email + '">' + links.email + '</a></aside></div></div>';
 }
@@ -496,10 +496,11 @@ function bindPage(restoreCatalog = false) {
   };
   if (iframe) window.addEventListener('message', resizeLab);
 
+  const stopLife=bindLife();
   const destroyCatalog = bindCatalog(restoreCatalog);
   return () => {
     destroyFilms();
-    destroyCatalog();
+    stopLife();destroyCatalog();
     destroyMotion();
     destroyScene();
     if (iframe) window.removeEventListener('message', resizeLab);
@@ -538,7 +539,7 @@ function render(initial = false) {
     return;
   }
   const pages = { research: researchPage, team: teamPage, gallery: galleryPage, results: resultsPage, news: newsPage, join: joinPage, film: filmSection, lab: labSection };
-  const titles = {research: '研究方向', team: copy.people, gallery: copy.navGallery, results: tab ? '科研成果' : '论文库', news: '新闻', join: '加入我们', film:copy.filmTitle||'课题组视频', lab: '三维实验室'};
+  const titles = {research: '研究方向', team: copy.people, gallery: copy.navGallery, results: tab ? '论文成果' : '论文库', news: '新闻', join: '加入我们', film:copy.filmTitle||'AI自主实验室', lab: '三维实验室'};
 
   const commit = () => {
     if (version !== renderVersion) return;
@@ -561,6 +562,7 @@ function render(initial = false) {
       main.focus({ preventScroll: true });
     }
     disposePage = bindPage(restoreCatalog);
+    recordView([next,tab,item].filter(Boolean).join("/"));
   };
 
   if (initial || !previous || reduceMotion.matches) commit();
@@ -579,3 +581,17 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => render());
 render(true);
 
+
+function lifeSection(){
+ if(!life.length)return '';
+ return '<section class="team-group">'+sectionTitle('LAB LIFE',copy.life)+'<div class="life">'+life.map((p,i)=>'<img loading="lazy" class="'+(i?'':'current')+'" src="'+p.photo+'" alt="'+p.title+'">').join('')+'</div><div class="life-bar"><span></span>'+(life.length>1?'<button aria-label="上一张">←</button><button aria-label="下一张">→</button>':'')+'</div></section>'
+}
+function bindLife(){
+ const box=main.querySelector('.life');if(!box)return ()=>{};
+ const bar=box.nextElementSibling;let i=0,x;
+ function shift(n){i=(i+n+life.length)%life.length;Array.from(box.children).forEach((p,j)=>p.classList.toggle('current',i===j));bar.firstChild.textContent=(i+1)+' / '+life.length+'　'+box.children[i].alt}
+ shift(0);bar.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>shift(j?1:-1));
+ box.ontouchstart=e=>x=e.touches[0].clientX;box.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)shift(dx<0?1:-1)};
+ const timer=life.length>1&&!reduceMotion.matches?setInterval(()=>{if(!document.hidden&&!box.matches(':hover')&&!bar.matches(':focus-within'))shift(1)},5500):0;
+ return ()=>clearInterval(timer)
+}

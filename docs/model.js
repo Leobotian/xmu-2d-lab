@@ -4,17 +4,14 @@ function sanitized(value,key=''){
   if(value && typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,sanitized(v,k)]));
   if(typeof value!=='string')return value;
   if(['source','publisher','projectSource','url'].includes(key)&&!/^https?:\/\//i.test(value))return '';
-  if(key==='filmFile'&&!/^\/films\/[a-f0-9-]{36}\.(mp4|webm)$/.test(value))return '';
+  if(key==='filmFile'&&!/^\/media\/[a-f0-9-]{36}\.(mp4|webm)$/.test(value))return '';
   if(['photo','logo','labFile'].includes(key)&&!/^\/(?:assets|media|tour)\/[\w.\/-]+$/.test(value))return '';
-  return esc(value.startsWith('/assets/')?'.'+value:value);
+  return esc(/^\/(assets|media|tour)\//.test(value)?'.'+value:value);
 }
-const rawSite=JSON.parse(document.getElementById('site-data').textContent);
-if(location.search==='?preview'&&parent!==window){
-  try{Object.assign(rawSite,parent.labPreview||{})}catch{}
-}
-const {copy,leader,coLeader,gallery,members,partners,research,papers,news,recruitment,blocks,archive:archivedMember,links}=sanitized(rawSite);
+const {copy,life,leader,coLeader,gallery,members,partners,research,papers,news,recruitment,blocks,archive:archivedMember,links}=sanitized(rawSite);
 links.email=copy.email;
-const categories={'助理教授':'Assistant professors','博士后':'Postdoctoral fellows','博士研究生':'PhD students','硕士研究生':'Master’s students','本科生':'Undergraduate students'};
+const categories={'教授':'Professors','助理教授':'Assistant professors','博士后研究员':'Postdoctoral fellows','博士研究生':'PhD students','硕士研究生':'Master’s students','本科生':'Undergraduate students'};
+members.unshift(...[leader,coLeader].map(p=>({...p,topic:p.summary,group:'教授'})));
 const groups=[...new Set([...Object.keys(categories),...members.map(m=>m.group)])]
   .map(name=>({name,en:categories[name]||'People',people:members.filter(p=>p.group===name)})).filter(g=>g.people.length);
 const investigators=[leader,coLeader];
@@ -34,7 +31,7 @@ document.addEventListener('error',e=>{
   }
 },true);
 for(const leader of investigators)leader.history=leader.history.map(row=>{const [year,...rest]=row.split(/\s*[|｜]\s*/);return [year,rest.join(' · ')]});
-const labURL=copy.labFile||'./original-lab.html';
+const labURL=copy.labFile||(lang==='en'?'./lab-en.html':'./original-lab.html');
 const contact = document.querySelector('.footer-contact');
 contact.querySelector('a').textContent=rawSite.copy.email;
 contact.querySelector('a').href='mailto:'+rawSite.copy.email;

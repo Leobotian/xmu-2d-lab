@@ -40,7 +40,6 @@ function libraryPage() {
       <section class="catalog" aria-label="论文列表">
         <div class="catalog-bar"><span role="status" id="paper-count"></span>
           <button type="button" class="clear-filters" hidden>清除筛选</button>
-          <a href="${links.papers}" class="source-link">物理学院目录</a><a href="${links.materialsPapers}" class="source-link">材料学院目录</a>
         </div>
         <div id="paper-results"></div>
       </section>
