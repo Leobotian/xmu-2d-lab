@@ -270,8 +270,7 @@ function teamPage(subpage) {
   }
   return '<div class="shell inner">' + pageTitle('PEOPLE', copy.people) + leaderCard() +
     peopleGroups() + lifeSection() + '<section class="team-group">' + sectionTitle('COLLABORATORS', copy.friends) +
-    collaboratorGrid() + '</section><div class="source-stack team-sources">' + sourceLink(links.team, '物理学院团队') + sourceLink(links.materialsTeam, '材料学院团队') +
-    sourceLink(links.overview, '物理学院团队总览') + sourceLink('#/team/' + archivedMember.id, '早期成员记录') + '</div></div>';
+    collaboratorGrid() + '</section></div>';
 }
 
 function galleryPage(){
@@ -519,7 +518,7 @@ function render(initial = false) {
     if (!rendered) {
       main.innerHTML = homePage();
       rendered = 'home';
-      disposePage = bindPage();
+      disposePage = bindPage();trackPage('home');
     }
     main.focus();
     return;
@@ -538,8 +537,8 @@ function render(initial = false) {
     window.scrollTo({ top: 0, behavior });
     return;
   }
-  const pages = { research: researchPage, team: teamPage, gallery: galleryPage, results: resultsPage, news: newsPage, join: joinPage, film: filmSection, lab: labSection };
-  const titles = {research: '研究方向', team: copy.people, gallery: copy.navGallery, results: tab ? '论文成果' : '论文库', news: '新闻', join: '加入我们', film:copy.filmTitle||'AI自主实验室', lab: '三维实验室'};
+  const pages = { privacy:policyPage, research: researchPage, team: teamPage, gallery: galleryPage, results: resultsPage, news: newsPage, join: joinPage, film: filmSection, lab: labSection };
+  const titles = {privacy:lang==='en'?'Privacy Policy':'隐私政策',research: '研究方向', team: copy.people, gallery: copy.navGallery, results: tab ? '论文成果' : '论文库', news: '新闻', join: '加入我们', film:copy.filmTitle||'AI自主实验室', lab: '三维实验室'};
 
   const commit = () => {
     if (version !== renderVersion) return;
@@ -562,7 +561,7 @@ function render(initial = false) {
       main.focus({ preventScroll: true });
     }
     disposePage = bindPage(restoreCatalog);
-    recordView([next,tab,item].filter(Boolean).join("/"));
+    trackPage([next,tab,item].filter(Boolean).join("/"));
   };
 
   if (initial || !previous || reduceMotion.matches) commit();

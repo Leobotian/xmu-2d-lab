@@ -41,7 +41,7 @@ function draw(){
  identity();const nav=$('aside'),box=$('#fields'),tools=$('#tools');nav.replaceChildren();box.replaceChildren();tools.replaceChildren();
  button(nav,'访问统计',()=>{current='stats';draw()},current==='stats'?'active':'');
  for(const [k,l] of Object.entries(sections))button(nav,l,()=>{current=k;index=0;draw()},current===k?'active':'');
- if(current==='stats'){$('h2').textContent='访问统计';showStats(box);return}
+ if(current==='stats'){$('h2').textContent='访问统计';loadAtlas(box);return}
  $('h2').textContent=sections[current];let obj=data[current];
  if(Array.isArray(obj)){
  const arr=obj;
@@ -135,3 +135,14 @@ $('#publish').onclick=async()=>{
  }catch(e){statusText('未确认发布成功 · '+e.message+'。请检查仓库后再重试，编辑内容仍在本页。')}
  finally{$('#work').inert=false;$('#logout').disabled=false}
 };
+
+let atlasReady;
+async function loadAtlas(box){
+ const slot=el(box,'div','载入统计模块…');
+ const script=name=>new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=name+'?v=16';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
+ if(!atlasReady){
+  const css=document.createElement('link');css.rel='stylesheet';css.href='dashboard.css?v=16';document.head.append(css);
+  atlasReady=Promise.all([script('places.js'),script('dashboard.js')])
+ }
+ try{await atlasReady;if(slot.isConnected){slot.textContent='';showStats(slot)}}catch{slot.textContent='统计模块加载失败，请检查文件并刷新。'}
+}

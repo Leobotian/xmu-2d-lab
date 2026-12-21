@@ -13,7 +13,15 @@
   <link rel="icon" href="assets/xmu-crest.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=14">
   <script defer src="metrics.js"></script>
-  <script defer src="load.js"></script>
+  <style>
+html.resolving .navigation,html.resolving .footer,html.resolving .skip{visibility:hidden}
+#pv-choice:not([hidden]){display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:1rem 0;font-size:.9rem}
+#pv-choice button{color:inherit;border:1px solid currentColor;border-radius:30px;padding:.38rem 1rem}
+#pv-choice button[aria-pressed=true]{background:#1959b8;color:white}
+</style>
+<script>document.documentElement.classList.add('resolving');setTimeout(()=>document.documentElement.classList.remove('resolving'),1800)</script>
+<script defer src="intl.js?v=16"></script>
+<script defer src="load.js?v=16"></script>
 </head>
 <body>
   <a href="#content" class="skip">跳到主要内容</a>
@@ -64,6 +72,9 @@
         </nav>
       </div>
       
+      <a href="#/privacy" id="privacy-link">隐私政策 | Privacy Policy</a>
+      <div id="geo-choice" hidden><span></span> <button data-geo="yes"></button> · <button data-geo="no"></button></div>
+      <div id="pv-choice" hidden><span aria-live="polite"></span><button data-pv="yes"></button><button data-pv="no"></button></div>
       <div class="footer-bottom">
         <span>厦门大学 · 物理学系与材料学院</span>
         <div><a href="https://junzhulab.com/">材料学院课题组</a></div>
