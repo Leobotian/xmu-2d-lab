@@ -2,7 +2,7 @@ let lang='zh',rawSite;
 const language=document.querySelector('#language');
 const decision=detectLanguage();
 function linkLanguage(){const u=new URL(location.href);u.searchParams.set('lang',lang==='en'?'zh':'en');language.href=u.href}
-language.addEventListener('click',()=>savePref('lang',lang==='en'?'zh':'en'));
+// A manual switch affects the current link only.
 addEventListener('hashchange',linkLanguage);
 async function boot(){
  const local=location.protocol==='file:';
