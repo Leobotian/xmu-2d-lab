@@ -20,7 +20,7 @@
    node.src=src;node.async=false;node.onload=resolve;node.onerror=reject;document.head.append(node)
   });
   const markupReady=new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true}));
-  const setupReady=Promise.all([scriptReady('metrics.js?v=17'),scriptReady('intl.js?v=19')]);
+  const setupReady=Promise.all([scriptReady('metrics.js?v=20'),scriptReady('intl.js?v=19')]);
   Promise.all([markupReady,setupReady]).then(()=>scriptReady('load.js?v=19'));
   </script>
   <link rel="stylesheet" href="styles.css?v=14">

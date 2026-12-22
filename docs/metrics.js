@@ -1,1 +1,1 @@
-const METRICS_URL = "https://xmu-lab-pv.leobotian.workers.dev";                                                                                                                                                                                                 
+const METRICS_URL = "https://analytics.botianlab.com";
