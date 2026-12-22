@@ -182,7 +182,7 @@
       "id": "deng-junkai",
       "name": "邓骏凯",
       "info": "2026 级硕士研究生",
-      "topic": "TMD 晶圆级生长与集成",
+      "topic": "TMD 扭转角、AI自主实验室",
       "education": "2020–2024 · 西安理工大学理学院，应用物理学学士",
       "source": "",
       "photo": "/assets/people/deng-junkai.webp",
@@ -885,7 +885,6 @@
     "张睿": "Rui Zhang",
     "鲁金迪": "Jindi Lu",
     "二维材料电子器件": "2D electronic devices",
-    "TMD 晶圆级生长与集成": "Wafer-scale TMD growth and integration",
     "磁控溅射金属薄膜沉积": "Magnetron sputtering of metal films",
     "hBN 晶圆级生长与集成": "Wafer-scale hBN growth and integration",
     "分子束外延（MBE）材料生长": "Molecular beam epitaxy",
@@ -1054,6 +1053,7 @@
     "2025 级物理系拔尖班本科生": "Physics Honors, 2025 cohort",
     "异质结构": "Heterostructures",
     "晶圆级制备": "Wafer-scale synthesis",
-    "博士研究生": "PhD students"
+    "博士研究生": "PhD students",
+    "TMD 扭转角、AI自主实验室": "TMD growth 、AI Lab"
   }
 }
