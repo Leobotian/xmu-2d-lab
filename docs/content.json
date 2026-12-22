@@ -828,7 +828,6 @@
     "二维原子层示意": "2D atomic lattice",
     "主要研究方向": "Research areas",
     "科研项目": "Research projects",
-    "团队成员": "Research",
     "国内外合作团队": "Collaborating groups in China and abroad",
     "团队负责人": "Group leader",
     "代表性研究成果": "Selected publications",
@@ -843,7 +842,7 @@
     "材料生长 → 结构表征 → 器件制备 → 性能测试": "Materials growth → Structural characterization → Device fabrication → Performance testing",
     "首页": "Home",
     "研究方向": "News",
-    "论文成果": "Team",
+    "论文成果": "Research",
     "新闻": "Publications",
     "加入我们": "Join us",
     "实验设备": "Facilities",
@@ -1054,6 +1053,7 @@
     "异质结构": "Heterostructures",
     "晶圆级制备": "Wafer-scale synthesis",
     "博士研究生": "PhD students",
-    "TMD 扭转角、AI自主实验室": "TMD growth 、AI Lab"
+    "TMD 扭转角、AI自主实验室": "TMD growth 、AI Lab",
+    "团队成员": "Team"
   }
 }
