@@ -67,6 +67,29 @@ function drawAtlas(root,payload){
   el(view,'div',s.a+' 至 '+s.b+'　·　北京时间 UTC+8　/　PV 为浏览次数，非独立人数','scope');
   function cards(list){const grid=el(view,'div','','cards');for(const [k,v] of list){const cell=el(grid,'div');el(cell,'small',k);el(cell,'strong',typeof v==='string'?v:money(v))}}
   cards([['区间浏览量',r.total],['国家及地区',r.count],['中国大陆',r.cn],['境外 · 占区间 PV',r.abroad==null?'暂无数据':money(r.abroad)+' · '+pct(r.abroad,r.total)]]);
+  const duo=el(view,'div','','duo');
+  function histogram(title,rows,monthly){
+   const box=el(duo,'section','','panel');
+   el(box,'h3',title);
+   const max=Math.max(1,...rows.map(d=>d.total||0));
+   const text=d=>d.date+'  ·  '+(d.total==null?'暂无数据':money(d.total)+' PV');
+   const read=el(box,'div',text(rows.at(-1)),'readout');
+   const bars=el(box,'div','','bars');
+   for(const d of rows){
+    const col=el(bars,'div','','bar');col.tabIndex=0;col.setAttribute('aria-label',text(d));col.setAttribute('role','img');
+    const show=()=>read.textContent=text(d);
+    col.onpointerenter=col.onfocus=col.onclick=show;
+    if(d.total!=null){
+     const bar=el(col,'i');bar.style.height=Math.max(2,94*d.total/max)+'%';
+     if(!d.total)bar.style.background='#b9c9dd'
+    }
+   }
+   const axis=el(box,'div','','axis');
+   for(const i of new Set([0,Math.floor(rows.length/2),rows.length-1]))el(axis,'span',monthly?rows[i].date:rows[i].date.slice(5));
+   el(box,'small','截至 '+s.b+' · '+(monthly?'近 12 个自然月，末月截至所选日':'近 30 天，首次记录前留空'))
+  }
+  histogram('日浏览量',summarize(payload,'custom',shift(s.b,-29),s.b).points,false);
+  histogram('月浏览量',month16(summarize(payload,'custom',isoDate(new Date(s.b).setUTCMonth(new Date(s.b).getUTCMonth()-11,1)),s.b).points),true);
   const context=el(view,'details');context.open=true;
   el(context,'summary','截至 '+s.b+' 的概览 · 本月与上个完整月比较');
   const tmp=el(context,'div','','cards');
@@ -229,7 +252,7 @@ function world16(panel,r,choose){
 }
 function showStats(box){
  if(!METRICS_URL){el(box,'p','尚未启用统计。请参照 Cloudflare-v16-部署教程.md 配置服务。');return}
- const form=el(box,'div'),key=el(form,'input');key.type='password';key.autocomplete='off';key.placeholder='统计只读密钥（不是 GitHub 令牌）';
+ const form=el(box,'div','','row'),key=el(form,'input');key.type='password';key.autocomplete='off';key.placeholder='统计只读密钥（不是 GitHub 令牌）';
  const refresh=button(form,'读取统计',load,'primary'),msg=el(box,'p'),panel=el(box,'div');
  async function load(){
   const value=key.value.trim()||statsKey;key.value='';

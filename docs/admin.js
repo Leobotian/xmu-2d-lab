@@ -139,9 +139,9 @@ $('#publish').onclick=async()=>{
 let atlasReady;
 async function loadAtlas(box){
  const slot=el(box,'div','载入统计模块…');
- const script=name=>new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=name+'?v=16';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
+ const script=name=>new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=name+'?v=17';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
  if(!atlasReady){
-  const css=document.createElement('link');css.rel='stylesheet';css.href='dashboard.css?v=16';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='dashboard.css?v=17';document.head.append(css);
   atlasReady=Promise.all([script('places.js'),script('dashboard.js')])
  }
  try{await atlasReady;if(slot.isConnected){slot.textContent='';showStats(slot)}}catch{slot.textContent='统计模块加载失败，请检查文件并刷新。'}

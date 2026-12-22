@@ -11,18 +11,52 @@
   <meta property="og:image" content="assets/wafer.webp">
   <title>XMU 2D LAB｜二维材料晶圆集成实验室</title>
   <link rel="icon" href="assets/xmu-crest.png" type="image/png">
+  <script>
+  // Start during HTML parsing, before CSS, media and deferred scripts.
+  try{
+   const pref=k=>localStorage.getItem('xmu2dlab.v16.'+k);
+   const fixed=v=>['zh','en'].includes(v);
+   if(location.protocol==='https:'&&!fixed(new URLSearchParams(location.search).get('lang'))&&!fixed(pref('lang'))&&pref('pv')!=='no'){
+    const link=document.createElement('link');link.rel='preconnect';link.crossOrigin='anonymous';
+    link.href='https://xmu-lab-pv.leobotian.workers.dev';document.head.append(link)
+   }
+  }catch{}
+  </script>
   <link rel="stylesheet" href="styles.css?v=14">
-  <script defer src="metrics.js"></script>
+  <script defer src="metrics.js?v=17"></script>
   <style>
 html.resolving .navigation,html.resolving .footer,html.resolving .skip{visibility:hidden}
 #pv-choice:not([hidden]){display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:1rem 0;font-size:.9rem}
 #pv-choice button{color:inherit;border:1px solid currentColor;border-radius:30px;padding:.38rem 1rem}
 #pv-choice button[aria-pressed=true]{background:#1959b8;color:white}
+ .direction-name .direction-number{flex:none;white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.research-copy,.research-copy .eyebrow,.research-copy .direction-name{min-width:0;max-width:100%}
+.research-copy .direction-name{align-items:center;min-height:1.6em;gap:.5em}
+.research-copy .direction-name>span:last-child,.research-copy h3{display:block;min-width:0;white-space:nowrap;overflow-wrap:normal;overflow-x:auto;scrollbar-width:thin;text-wrap:nowrap}
+#auto-lang{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 </style>
 <script>document.documentElement.classList.add('resolving');setTimeout(()=>document.documentElement.classList.remove('resolving'),1800)</script>
-<script defer src="intl.js?v=16"></script>
+<script defer src="intl.js?v=17"></script>
 <script defer src="load.js?v=16"></script>
-</head>
+<script>
+{
+ const selector='.research-copy .direction-name>span:last-child,.research-copy h3';
+ function fit(){
+  for(const el of document.querySelectorAll(selector)){
+   el.style.removeProperty('font-size');
+   const size=parseFloat(getComputedStyle(el).fontSize);
+   if(el.clientWidth&&el.scrollWidth>el.clientWidth)el.style.fontSize=Math.max(11,Math.floor(size*(el.clientWidth-2)/el.scrollWidth*10)/10)+'px';
+  }
+ }
+ let frame;
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit)};
+ addEventListener('DOMContentLoaded',()=>{
+  new MutationObserver(schedule).observe(document.querySelector('main'),{subtree:true,childList:true});
+  document.fonts?.ready.then(schedule);schedule()
+ });
+ addEventListener('resize',schedule);
+}
+</script></head>
 <body>
   <a href="#content" class="skip">跳到主要内容</a>
   <header class="header">
@@ -74,6 +108,7 @@ html.resolving .navigation,html.resolving .footer,html.resolving .skip{visibilit
       
       <a href="#/privacy" id="privacy-link">隐私政策 | Privacy Policy</a>
       <div id="geo-choice" hidden><span></span> <button data-geo="yes"></button> · <button data-geo="no"></button></div>
+      <button id="auto-lang" hidden></button>
       <div id="pv-choice" hidden><span aria-live="polite"></span><button data-pv="yes"></button><button data-pv="no"></button></div>
       <div class="footer-bottom">
         <span>厦门大学 · 物理学系与材料学院</span>
