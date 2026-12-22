@@ -9,7 +9,7 @@ async function boot(){
  if(local)await new Promise((ok,fail)=>{const script=document.createElement('script');script.onload=ok;script.onerror=fail;script.src='../Preview.js';document.head.append(script)});
  const resp=local?{ok:true,json:()=>JSON.parse(document.querySelector('#offline').textContent)}:await fetch('content.json',{cache:'no-store'});
  if(!resp.ok)throw Error(resp.status);
- rawSite=await resp.json();lang=await decision;linkLanguage();privacyControls();
+ rawSite=await resp.json();lang=await decision;if(typeof earlyRegion!=='undefined'&&earlyRegion)lang=await Promise.race([earlyRegion,Promise.resolve(lang)]);linkLanguage();privacyControls();
  if(lang==='en'){
  document.documentElement.lang='en';language.textContent='中文';
  const dict=rawSite.english;

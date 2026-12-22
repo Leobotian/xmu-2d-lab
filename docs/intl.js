@@ -12,6 +12,7 @@ function fallbackLanguage(){
   return !locale||/^(zh|cmn|yue)([-_]|$)/i.test(locale)?'zh':'en'
  }catch{return 'zh'}
 }
+let earlyRegion;
 async function detectLanguage(){
  for(const value of [new URLSearchParams(location.search).get('lang'),readPref('lang')])if(['zh','en'].includes(value))return value;
  if(!activeEndpoint||pvChoice==='no'||(intlConfig.geoNeedsConsent&&readPref('geo')!=='yes'))return fallbackLanguage();
@@ -24,9 +25,10 @@ async function detectLanguage(){
   return browser
  }
  try{
+  if(!earlyRegion){
   const control=new AbortController();
   const stop=setTimeout(()=>control.abort(),3500);
-  const geo=fetch(endpoint+'/geo',{signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',priority:'high'})
+  earlyRegion=fetch(endpoint+'/geo',{signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',priority:'high'})
     .then(r=>r.ok?r.json():null).then(result=>{
       const cc=String(result?.country||'').trim().toUpperCase();
       if(!/^[A-Z]{2}$/.test(cc)||['XX','ZZ'].includes(cc))return recent();
@@ -34,9 +36,12 @@ async function detectLanguage(){
       try{if(pvChoice!=='no')sessionStorage.setItem(memo,JSON.stringify({at:Date.now(),lang}))}catch{}
       return lang
     }).catch(recent).finally(()=>clearTimeout(stop));
-  return await Promise.race([geo,new Promise(resolve=>{timer=setTimeout(()=>resolve(recent()),intlConfig.timeout)})])
+  }
+  return await Promise.race([earlyRegion,new Promise(resolve=>{timer=setTimeout(()=>resolve(recent()),intlConfig.timeout)})])
  }catch{return recent()}finally{clearTimeout(timer)}
 }
+// Start once before markup is ready. The UI reuses the same request.
+if(typeof markupReady!=='undefined')detectLanguage();
 function trackPage(path){
  currentPath=path;
  if(!activeEndpoint||!path||pvChoice==='no'||countedPath===path||document.visibilityState==='hidden')return;

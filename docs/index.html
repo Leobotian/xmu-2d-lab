@@ -11,19 +11,20 @@
   <meta property="og:image" content="assets/wafer.webp">
   <title>XMU 2D LAB｜二维材料晶圆集成实验室</title>
   <link rel="icon" href="assets/xmu-crest.png" type="image/png">
+  <link rel="preload" as="script" href="intl.js?v=18">
+  <link rel="preload" as="script" href="load.js?v=18">
   <script>
-  // Start during HTML parsing, before CSS, media and deferred scripts.
-  try{
-   const pref=k=>localStorage.getItem('xmu2dlab.v16.'+k);
-   const fixed=v=>['zh','en'].includes(v);
-   if(location.protocol==='https:'&&!fixed(new URLSearchParams(location.search).get('lang'))&&!fixed(pref('lang'))&&pref('pv')!=='no'){
-    const link=document.createElement('link');link.rel='preconnect';link.crossOrigin='anonymous';
-    link.href='https://xmu-lab-pv.leobotian.workers.dev';document.head.append(link)
-   }
-  }catch{}
+  // Fetch configuration and language code while parsing. Do not wait for CSS or images.
+  const scriptReady=src=>new Promise((resolve,reject)=>{
+   const node=document.createElement('script');
+   node.src=src;node.async=false;node.onload=resolve;node.onerror=reject;document.head.append(node)
+  });
+  const markupReady=new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true}));
+  const setupReady=Promise.all([scriptReady('metrics.js?v=17'),scriptReady('intl.js?v=18')]);
+  Promise.all([markupReady,setupReady]).then(()=>scriptReady('load.js?v=18'));
   </script>
   <link rel="stylesheet" href="styles.css?v=14">
-  <script defer src="metrics.js?v=17"></script>
+
   <style>
 html.resolving .navigation,html.resolving .footer,html.resolving .skip{visibility:hidden}
 #pv-choice:not([hidden]){display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:1rem 0;font-size:.9rem}
@@ -36,8 +37,8 @@ html.resolving .navigation,html.resolving .footer,html.resolving .skip{visibilit
 #auto-lang{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 </style>
 <script>document.documentElement.classList.add('resolving');setTimeout(()=>document.documentElement.classList.remove('resolving'),1800)</script>
-<script defer src="intl.js?v=17"></script>
-<script defer src="load.js?v=16"></script>
+
+
 <script>
 {
  const selector='.research-copy .direction-name>span:last-child,.research-copy h3';
