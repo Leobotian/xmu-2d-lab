@@ -620,6 +620,90 @@
   },
   "gallery": [
     {
+      "id": "room24-01",
+      "title": "材料生长实验室 - 二维材料生长 · 01",
+      "category": "二维材料生长",
+      "photo": "/assets/room24-01.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-02",
+      "title": "材料生长实验室 - 二维材料生长 · 02",
+      "category": "二维材料生长",
+      "photo": "/assets/room24-02.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-03",
+      "title": "材料生长实验室 - 二维材料生长 · 03",
+      "category": "二维材料生长",
+      "photo": "/assets/room24-03.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-04",
+      "title": "材料生长实验室 - 材料结构表征 · 01",
+      "category": "材料结构表征",
+      "photo": "/assets/room24-04.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-05",
+      "title": "材料生长实验室 - 材料结构表征 · 02",
+      "category": "材料结构表征",
+      "photo": "/assets/room24-05.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-06",
+      "title": "材料生长实验室 - 材料结构表征 · 03",
+      "category": "材料结构表征",
+      "photo": "/assets/room24-06.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-07",
+      "title": "物理器件实验室 · 01",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-07.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-08",
+      "title": "物理器件实验室 · 02",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-08.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-09",
+      "title": "物理器件实验室 · 03",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-09.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-10",
+      "title": "物理器件实验室 · 04",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-10.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-11",
+      "title": "物理器件实验室 · 05",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-11.webp",
+      "source": ""
+    },
+    {
+      "id": "room24-12",
+      "title": "物理器件实验室 · 06",
+      "category": "物理器件实验室",
+      "photo": "/assets/room24-12.webp",
+      "source": ""
+    },
+    {
       "id": "lab24-14",
       "title": "4 英寸晶圆级 hBN-CVD 系统",
       "photo": "/assets/lab24-14.webp",
@@ -1038,6 +1122,18 @@
     "半导体分析仪 B1500A": "B1500A semiconductor device analyzer",
     "等离子体刻蚀系统": "Plasma etching system",
     "超高真空晶圆退火腔": "Ultrahigh-vacuum wafer annealing chamber",
-    "高功率激光划片系统": "High-power laser dicing system"
+    "高功率激光划片系统": "High-power laser dicing system",
+    "材料生长实验室 - 二维材料生长 · 01": "Materials Growth Laboratory - 2D Materials Growth · 01",
+    "材料生长实验室 - 二维材料生长 · 02": "Materials Growth Laboratory - 2D Materials Growth · 02",
+    "材料生长实验室 - 二维材料生长 · 03": "Materials Growth Laboratory - 2D Materials Growth · 03",
+    "材料生长实验室 - 材料结构表征 · 01": "Materials Growth Laboratory - Structural Characterization · 01",
+    "材料生长实验室 - 材料结构表征 · 02": "Materials Growth Laboratory - Structural Characterization · 02",
+    "材料生长实验室 - 材料结构表征 · 03": "Materials Growth Laboratory - Structural Characterization · 03",
+    "物理器件实验室 · 01": "Physics and Devices Laboratory · 01",
+    "物理器件实验室 · 02": "Physics and Devices Laboratory · 02",
+    "物理器件实验室 · 03": "Physics and Devices Laboratory · 03",
+    "物理器件实验室 · 04": "Physics and Devices Laboratory · 04",
+    "物理器件实验室 · 05": "Physics and Devices Laboratory · 05",
+    "物理器件实验室 · 06": "Physics and Devices Laboratory · 06"
   }
 }
