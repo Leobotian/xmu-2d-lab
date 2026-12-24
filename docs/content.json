@@ -621,7 +621,7 @@
   "gallery": [
     {
       "id": "equipment-2014",
-      "title": "CVD 实验室 · 01",
+      "title": "材料生长实验室",
       "category": "实验空间",
       "photo": "/assets/jun/2014.webp",
       "source": ""
@@ -982,7 +982,6 @@
     "被 Science 和 Nature Communications 专题介绍。": "Featured in Science and Nature Communications.",
     "封面论文。": "Cover article.",
     "Mingguang Chen、Junzhu Li 和 Junwei Zhang 为共同第一作者。": "Mingguang Chen, Junzhu Li and Junwei Zhang contributed equally.",
-    "CVD 实验室 · 01": "CVD laboratory · 01",
     "CVD 实验室 · 02": "CVD laboratory · 02",
     "化学实验室 · 01": "Chemistry laboratory · 01",
     "化学实验室 · 02": "Chemistry laboratory · 02",
@@ -1047,13 +1046,14 @@
     "博士后研究员": "Postdoctoral fellows",
     "本科生": "Undergraduates",
     "实验空间": "Laboratories",
-    "材料生长": "Materials growth",
+    "材料生长": "CVD laboratory · 01",
     "2024 级本科生": "Undergraduate, 2024 cohort",
     "2025 级物理系拔尖班本科生": "Physics Honors, 2025 cohort",
     "异质结构": "Heterostructures",
     "晶圆级制备": "Wafer-scale synthesis",
     "博士研究生": "PhD students",
     "TMD 扭转角、AI自主实验室": "TMD growth 、AI Lab",
-    "团队成员": "Team"
+    "团队成员": "Team",
+    "材料生长实验室": "CVD laboratory · 01"
   }
 }
