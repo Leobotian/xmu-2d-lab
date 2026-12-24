@@ -12,7 +12,7 @@
   <title>XMU 2D LAB｜二维材料晶圆集成实验室</title>
   <link rel="icon" href="assets/xmu-crest.png" type="image/png">
   <link rel="preload" as="script" href="intl.js?v=19">
-  <link rel="preload" as="script" href="load.js?v=19">
+  <link rel="preload" as="script" href="load.js?v=21">
   <script>
   // Fetch configuration and language code while parsing. Do not wait for CSS or images.
   const scriptReady=src=>new Promise((resolve,reject)=>{
@@ -21,7 +21,7 @@
   });
   const markupReady=new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true}));
   const setupReady=Promise.all([scriptReady('metrics.js?v=20'),scriptReady('intl.js?v=19')]);
-  Promise.all([markupReady,setupReady]).then(()=>scriptReady('load.js?v=19'));
+  Promise.all([markupReady,setupReady]).then(()=>scriptReady('load.js?v=21'));
   </script>
   <link rel="stylesheet" href="styles.css?v=14">
 

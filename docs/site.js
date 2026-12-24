@@ -282,7 +282,7 @@ function galleryPage(){
     gallery.map((p,i)=>'<figure><button type="button" class="gallery-tile" data-image="'+i+'" aria-label="放大查看'+p.title+'">'+
       '<img src="'+p.photo+'" loading="lazy" decoding="async" alt="'+p.title+'"><span aria-hidden="true">＋</span></button>'+
       '<figcaption>'+p.title+'</figcaption></figure>').join('')+
-    '</div><div class="source-stack">'+sourceLink(links.equipment,'厦大实验设备原图集')+'</div>'+
+    '</div>'+
     '<dialog class="lightbox" aria-label="查看实验室图片"><div class="viewer-image"></div>'+
     '<button aria-label="关闭" class="dismiss">×</button><div class="viewer-bar"><button aria-label="上一张">←</button>'+
     '<div aria-live="polite"></div><button aria-label="下一张">→</button></div></dialog></div>';
@@ -306,7 +306,7 @@ function bindGallery(){
   filters.forEach((f,i)=>f.onclick=()=>{
     filters.forEach(b=>b.setAttribute('aria-pressed',String(f===b)));
     shown=tiles.filter((t,j)=>{
-      const visible=!i||gallery[j].category===esc(f.textContent);
+      const visible=!i||gallery[j].category===[...new Set(gallery.map(p=>p.category))][i-1];
       t.parentElement.hidden=!visible;
       return visible;
     });

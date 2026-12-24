@@ -30,6 +30,6 @@ async function boot(){
  new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(update):update(m.target))).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','alt','title']})
  }
  document.documentElement.classList.remove('resolving');
- for(const src of ['model','publications','lattice','reel','site'])await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=src+'.js?v=16';s.onload=ok;s.onerror=fail;document.head.append(s)})
+ for(const src of ['model','publications','lattice','reel','site'])await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=src+'.js?v=21';s.onload=ok;s.onerror=fail;document.head.append(s)})
 }
 boot().finally(()=>document.documentElement.classList.remove('resolving')).catch(e=>{console.error(e);document.querySelector('main').textContent='请通过网站地址访问，或刷新重试。 / Open via HTTP and refresh.'})

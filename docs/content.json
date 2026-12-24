@@ -620,164 +620,129 @@
   },
   "gallery": [
     {
-      "id": "equipment-2014",
-      "title": "材料生长实验室",
-      "category": "实验空间",
-      "photo": "/assets/jun/2014.webp",
-      "source": ""
+      "id": "lab24-14",
+      "title": "4 英寸晶圆级 hBN-CVD 系统",
+      "photo": "/assets/lab24-14.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2015",
-      "title": "CVD 实验室 · 02",
-      "category": "实验空间",
-      "photo": "/assets/jun/2015.webp",
-      "source": ""
+      "id": "lab24-17",
+      "title": "3 温区自动化 hBN-CVD 系统",
+      "photo": "/assets/lab24-17.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2019",
-      "title": "化学实验室 · 01",
-      "category": "实验空间",
-      "photo": "/assets/jun/2019.webp",
-      "source": ""
+      "id": "lab24-15",
+      "title": "6 英寸 PE-CVD 生长系统",
+      "photo": "/assets/lab24-15.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2020",
-      "title": "化学实验室 · 02",
-      "category": "实验空间",
-      "photo": "/assets/jun/2020.webp",
-      "source": ""
+      "id": "lab24-16",
+      "title": "1600 ℃ 超高温 CVD 系统",
+      "photo": "/assets/lab24-16.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2030",
-      "title": "自动化CVD-PECVD",
-      "category": "材料生长",
-      "photo": "/assets/jun/2030.webp",
-      "source": ""
+      "id": "lab24-18",
+      "title": "5 套 TMD-CVD 生长系统",
+      "photo": "/assets/lab24-18.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2010",
-      "title": "4 英寸 hBN CVD",
-      "category": "材料生长",
-      "photo": "/assets/jun/2010.webp",
-      "source": ""
+      "id": "lab24-22",
+      "title": "7 套 CVT 晶体生长系统",
+      "photo": "/assets/lab24-22.webp",
+      "source": "",
+      "category": "二维材料生长"
     },
     {
-      "id": "equipment-2016",
-      "title": "4 英寸 hBN CVD · 02",
-      "category": "材料生长",
-      "photo": "/assets/jun/2016.webp",
-      "source": ""
+      "id": "lab24-21",
+      "title": "2 套自动化二维材料转移台",
+      "photo": "/assets/lab24-21.webp",
+      "source": "",
+      "category": "物理器件实验室"
     },
     {
-      "id": "equipment-2022",
-      "title": "多温区自动化CVD",
-      "category": "材料生长",
-      "photo": "/assets/jun/2022.webp",
-      "source": ""
+      "id": "lab24-20",
+      "title": "Olympus DIC 偏光显微镜",
+      "photo": "/assets/lab24-20.webp",
+      "source": "",
+      "category": "材料结构表征"
     },
     {
-      "id": "equipment-2023",
-      "title": "多温区自动化CVD · 02",
-      "category": "材料生长",
-      "photo": "/assets/jun/2023.webp",
-      "source": ""
+      "id": "lab24-24",
+      "title": "6 英寸激光直写光刻机",
+      "photo": "/assets/lab24-24.webp",
+      "source": "",
+      "category": "物理器件实验室"
     },
     {
-      "id": "equipment-2011",
-      "title": "5 英寸 PECVD",
-      "category": "材料生长",
-      "photo": "/assets/jun/2011.webp",
-      "source": ""
+      "id": "lab24-27",
+      "title": "4 靶磁控溅射镀膜系统",
+      "photo": "/assets/lab24-27.webp",
+      "source": "",
+      "category": "物理器件实验室"
+    },
+    {
+      "id": "lab24-26",
+      "title": "冷壁 CVD-MBE 生长系统",
+      "photo": "/assets/lab24-26.webp",
+      "source": "",
+      "category": "二维材料生长"
+    },
+    {
+      "id": "lab24-29",
+      "title": "物理测试四悬臂探针台",
+      "photo": "/assets/lab24-29.webp",
+      "source": "",
+      "category": "物理器件实验室"
+    },
+    {
+      "id": "lab24-23",
+      "title": "半导体分析仪 B1500A",
+      "photo": "/assets/lab24-23.webp",
+      "source": "",
+      "category": "物理器件实验室"
+    },
+    {
+      "id": "lab24-25",
+      "title": "等离子体刻蚀系统",
+      "photo": "/assets/lab24-25.webp",
+      "source": "",
+      "category": "物理器件实验室"
+    },
+    {
+      "id": "lab24-31",
+      "title": "超高真空晶圆退火腔",
+      "photo": "/assets/lab24-31.webp",
+      "source": "",
+      "category": "物理器件实验室"
+    },
+    {
+      "id": "lab24-28",
+      "title": "高功率激光划片系统",
+      "photo": "/assets/lab24-28.webp",
+      "source": "",
+      "category": "物理器件实验室"
     },
     {
       "id": "equipment-2027",
       "title": "石英样品传送杆",
-      "category": "加工与表征",
+      "category": "二维材料生长",
       "photo": "/assets/jun/2027.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2012",
-      "title": "1600 °C 高温退火炉",
-      "category": "材料生长",
-      "photo": "/assets/jun/2012.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2032",
-      "title": "3 英寸 TMD CVD",
-      "category": "材料生长",
-      "photo": "/assets/jun/2032.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2017",
-      "title": "2 英寸 TMD CVDs",
-      "category": "材料生长",
-      "photo": "/assets/jun/2017.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2021",
-      "title": "多套CVT生长系统",
-      "category": "材料生长",
-      "photo": "/assets/jun/2021.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2008",
-      "title": "2 英寸 CVT系统",
-      "category": "材料生长",
-      "photo": "/assets/jun/2008.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2024",
-      "title": "奥林巴斯偏光显微镜",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2024.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2091",
-      "title": "二维材料电动转移台",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2091.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2025",
-      "title": "激光切割机",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2025.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2026",
-      "title": "石英真空封管机",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2026.webp",
       "source": ""
     },
     {
       "id": "equipment-2028",
       "title": "等离子体刻蚀机",
-      "category": "加工与表征",
+      "category": "物理器件实验室",
       "photo": "/assets/jun/2028.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2029",
-      "title": "等离子体刻蚀机 · 02",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2029.webp",
-      "source": ""
-    },
-    {
-      "id": "equipment-2018",
-      "title": "匀胶机与热台",
-      "category": "加工与表征",
-      "photo": "/assets/jun/2018.webp",
       "source": ""
     }
   ],
@@ -991,7 +956,7 @@
     "多温区自动化CVD": "Automated multi-zone CVD",
     "多温区自动化CVD · 02": "Automated multi-zone CVD · 02",
     "5 英寸 PECVD": "5-inch PECVD",
-    "石英样品传送杆": "Quartz transfer rod",
+    "石英样品传送杆": "Quartz sample transfer rod",
     "1600 °C 高温退火炉": "1600 °C annealing furnace",
     "3 英寸 TMD CVD": "3-inch TMD CVD",
     "2 英寸 TMD CVDs": "2-inch TMD CVD systems",
@@ -1054,6 +1019,25 @@
     "博士研究生": "PhD students",
     "TMD 扭转角、AI自主实验室": "TMD growth 、AI Lab",
     "团队成员": "Team",
-    "材料生长实验室": "CVD laboratory · 01"
+    "材料生长实验室": "CVD laboratory · 01",
+    "二维材料生长": "2D Materials Growth",
+    "材料结构表征": "Structural Characterization",
+    "物理器件实验室": "Physics and Devices Laboratory",
+    "4 英寸晶圆级 hBN-CVD 系统": "4-inch wafer-scale hBN CVD system",
+    "3 温区自动化 hBN-CVD 系统": "Automated three-zone hBN CVD system",
+    "6 英寸 PE-CVD 生长系统": "6-inch PE-CVD growth system",
+    "1600 ℃ 超高温 CVD 系统": "1600 °C ultra-high-temperature CVD system",
+    "5 套 TMD-CVD 生长系统": "TMD CVD growth systems (5 units)",
+    "7 套 CVT 晶体生长系统": "CVT crystal growth systems (7 units)",
+    "2 套自动化二维材料转移台": "Automated 2D material transfer stages (2 units)",
+    "Olympus DIC 偏光显微镜": "Olympus DIC polarizing microscope",
+    "6 英寸激光直写光刻机": "6-inch laser direct-write lithography system",
+    "4 靶磁控溅射镀膜系统": "Four-target magnetron sputtering system",
+    "冷壁 CVD-MBE 生长系统": "Cold-wall CVD-MBE growth system",
+    "物理测试四悬臂探针台": "Four-arm probe station for physical measurements",
+    "半导体分析仪 B1500A": "B1500A semiconductor device analyzer",
+    "等离子体刻蚀系统": "Plasma etching system",
+    "超高真空晶圆退火腔": "Ultrahigh-vacuum wafer annealing chamber",
+    "高功率激光划片系统": "High-power laser dicing system"
   }
 }
