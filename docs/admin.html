@@ -51,6 +51,14 @@ footer{z-index:5;background:#fffffffa;padding:12px 18px;margin-top:16px;bottom:8
 .duo .axis{display:flex;justify-content:space-between;color:#607699;font-size:12px;padding-top:7px}
 @media(max-width:960px){.atlas .duo,.field:has(.en){grid-template-columns:1fr}}
 @media(max-width:740px){aside{position:static}aside button{flex:none}aside button:before{display:none}form{padding:20px}footer span{width:100%}footer button{font-size:12px}header strong{font-size:14px}}
+
+#notice:not(:empty){position:fixed;z-index:30;right:16px;bottom:90px;width:min(430px,calc(100vw - 32px));padding:16px 42px 16px 18px;border:1px solid #cfdef3;border-left:4px solid #2662ca;border-radius:14px;box-shadow:0 12px 42px #10294d26;background:#f3f8ff;color:#163c76;overflow-wrap:anywhere;pointer-events:auto}
+#notice.success:not(:empty){background:#edfdf6;color:#006548;border-color:#59bd97}
+#notice.error:not(:empty){background:#fff4f1;color:#9e281b;border-color:#de6d53}
+#notice button{position:absolute;right:6px;top:7px;background:transparent;color:inherit;border:0;padding:4px 8px}
+#notice strong,#notice small{display:block}#notice small{margin-top:4px;font-size:13px}
+#status.error:not(:empty){background:#fff0ee;color:#a22918}
+#status.success:not(:empty){background:#e3f8ee;color:#006548}
 </style>
 <header><strong>XMU 2D LAB　/　内容管理</strong><a href="./" target="_blank" rel="noopener">查看官网 ↗</a><button hidden id="logout">退出登录</button></header>
 <main>
@@ -60,7 +68,7 @@ footer{z-index:5;background:#fffffffa;padding:12px 18px;margin-top:16px;bottom:8
 <label>GitHub 细粒度访问令牌<input id="key" required type="password" autocomplete="off" placeholder="github_pat_…"></label>
 <p>请仅授权目标仓库的 Contents 读写权限。令牌仅用于本页与 GitHub 通信，刷新或退出后需重新输入。</p>
 <button class="primary">登录并读取最新版本</button>　<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建令牌 ↗</a></form>
-<div id="status" role="status"></div>
+<div id="notice" role="status" aria-live="polite"></div><div id="status" role="status"></div>
 <section hidden id="work"><div id="layout"><aside></aside><article><h2></h2><div id="tools"></div><div id="fields"></div></article></div>
 <footer><span id="identity"></span><button id="backup">导出内容 JSON</button><button class="primary" id="publish">发布到 GitHub</button></footer></section>
-<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=21"></script></html>
+<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=22"></script></html>
