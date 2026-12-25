@@ -1,7 +1,7 @@
 'use strict';
 if(top!==self)throw Error('Open directly');
 const $=s=>document.querySelector(s),statusText=t=>{$('#status').textContent=t;scrollTo(0,0)};
-let token='',repo,branch,head,base,data,user,dirty=false,current='copy',index=0;
+let token='',repo,branch,head,base,data,user,dirty=false,current='dash',index=0;
 const media=new Map();
 let noticeTimer,revision=0;
 function notify(kind,title,detail=''){
@@ -24,7 +24,7 @@ async function verifyLive(sha,expected,files,stamp){
      if(!r.ok)throw Error('未就绪');
      if(path==='content.json')return JSON.stringify(await r.json());
      const b=await r.blob();
-     if(!b.size||!b.type.startsWith('image/'))throw Error('图片未就绪')
+     if(!b.size||!b.type.startsWith('image/'))throw Error('图片未就绪');const im=new Image(),url=URL.createObjectURL(b);try{im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}
    }finally{clearTimeout(timer)}
  };
  for(let attempt=0;attempt<15;attempt++){
@@ -62,50 +62,47 @@ $('#login').onsubmit=async ev=>{
  if(!info.permissions?.push)throw Error('账号没有仓库写权限');
  head=await ref();base=(await git('commits/'+head)).tree.sha;
  const file=await api('/repos/'+repo+'/contents/docs/content.json?ref='+head);
- data=JSON.parse(decode(file.content));if(!data.english||!data.life)throw Error('请先部署 v14');
- draw();$('#login').hidden=true;$('#logout').hidden=$('#work').hidden=false;statusText('已读取 '+head.slice(0,7)+'。编辑后点击发布，公开网站将随 Pages 部署更新。')
+ data=JSON.parse(decode(file.content));if(!data.english||!data.life)throw Error('内容结构不兼容，请检查分支');
+ await start17();$('#login').hidden=true;$('#logout').hidden=$('#work').hidden=false;statusText('已读取 '+head.slice(0,7)+'。编辑后点击发布，公开网站将随 Pages 部署更新。')
  }catch(e){token='';statusText('登录失败 · '+e.message)}finally{btn.disabled=false}
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-$('#logout').onclick=()=>{if(!dirty||confirm('退出将放弃未发布修改，继续？')){dirty=false;token='';location.reload()}};
-function mark(){revision++;dirty=true;identity();$('#notice')?.replaceChildren()}
+$('#logout').onclick=()=>{if(!dirty||confirm('退出后本机仍保留草稿，继续？')){dirty=false;token='';location.reload()}};
+function mark(){revision++;dirty=true;changed17();identity();$('#notice')?.replaceChildren()}
 function identity(){$('#identity').textContent=user+' · '+repo+' / '+branch+(dirty?' · 未发布':'')}
 function el(parent,tag,text,cls){const a=document.createElement(tag);a.textContent=text||'';a.className=cls||'';parent.append(a);return a}
 function button(parent,title,fn,cls){const b=el(parent,'button',title,cls);b.onclick=fn;return b}
 function select(parent,values,value,fn){const a=el(parent,'select');for(const [v,l] of Object.entries(values))a.add(new Option(l,v));a.value=value;a.onchange=()=>fn(a.value);return a}
 function titleOf(x){return x.name||x.title||x.project||'未命名'}
-function draw(){
- identity();const nav=$('aside'),box=$('#fields'),tools=$('#tools');nav.replaceChildren();box.replaceChildren();tools.replaceChildren();
- button(nav,'访问统计',()=>{current='stats';draw()},current==='stats'?'active':'');
- for(const [k,l] of Object.entries(sections))button(nav,l,()=>{current=k;index=0;draw()},current===k?'active':'');
- if(current==='stats'){$('h2').textContent='访问统计';loadAtlas(box);return}
+function fields17(){
+ const box=$('#fields'),tools=$('#tools');box.replaceChildren();tools.replaceChildren();
+ button(tools,'收起',()=>{selected=false;draw()});
  $('h2').textContent=sections[current];let obj=data[current];
  if(Array.isArray(obj)){
  const arr=obj;
- if(current==='gallery'){
-   el(tools,'p','上传后仅在此处预览。核对名称和分类后，发布全部待保存的修改，部署完成后刷新官网。');
-   button(tools,'发布全部修改到 GitHub',()=>$('#publish').click(),'primary');
- }
- select(tools,arr.map((v,i)=>(i+1)+'　'+titleOf(v)),index,v=>{index=+v;draw()});
+  select(tools,arr.map((v,i)=>(i+1)+'　'+titleOf(v)),index,v=>{index=+v;draw()});
  const row=el(tools,'div','','row');
- button(row,'＋ 新增',()=>{index=arr.push({id:current==='projects'?data.research[0]?.id||'':crypto.randomUUID(),...structuredClone(templates[current])})-1;mark();draw()},'primary');
+ button(row,'＋ 新增',()=>{add17()},'primary');
  if(!arr.length)return;
  obj=arr[index];
  for(const [l,n] of [['上移',-1],['下移',1]])button(row,l,()=>{const j=index+n;if(arr[j]){[arr[index],arr[j]]=[arr[j],obj];index=j;mark();draw()}});
- button(row,'删除',()=>{if(confirm('删除「'+titleOf(obj)+'」？发布后生效。')){arr.splice(index,1);index=0;mark();draw()}},'danger');
+ button(row,'删除',()=>{if(confirm('删除「'+titleOf(obj)+'」？发布后生效。')){arr.splice(index,1);selected=false;index=0;mark();draw()}},'danger');
  for(const [k,v] of Object.entries(templates[current]))if(!(k in obj))obj[k]=structuredClone(v);
- if(current==='papers')button(row,'按 DOI 补全',async()=>{
+ if(current==='papers'&&!demo)button(row,'按 DOI 补全',async()=>{
  try{const doi=obj.doi.trim().replace(/^https?:\/\/doi.org\//,'');if(!doi)throw Error('先填写 DOI');
  const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));if(!r.ok)throw Error('未找到论文');
  const p=(await r.json()).message;if(!confirm('使用 Crossref 元数据覆盖题名、期刊、作者、年份、卷页及链接？\n'+p.title[0]))return;
  Object.assign(obj,{title:p.title[0],journal:p['container-title']?.[0]||'',authors:(p.author||[]).map(x=>x.name||[x.given,x.family].filter(Boolean).join(' ')).join(', '),year:p.issued?.['date-parts']?.[0]?.[0]||obj.year,volume:[p.volume,p.page].filter(Boolean).join(', '),doi,publisher:'https://doi.org/'+doi});mark();draw()
- }catch(e){alert(e.message)}
+ }catch(e){notify('error','DOI 补全失败',e.message)}
  });
  }
  el(tools,'p','中文与英文按原文配对，相同原文共用译文。多行列表的译文请逐行对应。');
  for(const k of Object.keys(obj)){
+ if(k==='history'&&Array.isArray(obj[k])&&Array.isArray(obj[k][0])){const l=el(box,'label','经历 · 每行 年份 | 内容');const a=el(l,'textarea');a.rows=8;a.value=obj[k].map(x=>x.join(' | ')).join('\n');a.onchange=()=>{obj[k]=a.value.split('\n').map(x=>x.split('|').map(y=>y.trim()));mark()};continue}
+ if(k==='room')continue;
  if(['filmName','labName','projectSource'].includes(k)||k==='source'&&['research','papers','gallery','archive'].includes(current))continue;
  const wrap=el(box,'div','','field'),l=el(wrap,'label',labels[k]||(k.startsWith('nav')?'导航 · '+obj[k]:k));
+ wrap.dataset.field=k;
  if(k==='group'){const groups=['教授','助理教授','博士后研究员','博士研究生','硕士研究生','本科生'];select(l,Object.fromEntries(groups.map(g=>[g,g])),obj[k],v=>{obj[k]=v;mark()});continue}
  if(k==='kind'||k==='page'){
  select(l,k==='kind'?{notices:'通知公告',updates:'新闻资讯'}:{home:'首页',news:'新闻',team:'成员',join:'招聘',results:'论文',research:'科研',gallery:'设备',lab:'导览',film:'视频'},obj[k],v=>{obj[k]=v;mark()});continue}
@@ -130,10 +127,11 @@ function draw(){
  if(['photo','logo','labFile','filmFile'].includes(k)){
  const image=['photo','logo'].includes(k);
  if(image&&value){const img=el(wrap,'img');img.src=media.has(value)?URL.createObjectURL(media.get(value)):'.'+value}
+ if(image){button(wrap,'从资源库选择',()=>picker17(path=>{a.value=path;sync();draw()}));button(wrap,'本地上传',()=>upload17(path=>{a.value=path;sync();draw()}));continue}
  const f=el(wrap,'input');f.type='file';f.accept=image?'.png,.jpg,.jpeg,.webp,.gif':k==='labFile'?'.html':'.mp4,.webm';
  f.onchange=()=>{const file=f.files[0];if(!file)return;const ext='.'+file.name.split('.').pop().toLowerCase();
- if(!file.size||!f.accept.split(',').includes(ext)||file.size>20*1024*1024){
- f.value='';return notify('error','文件未添加',file.name+' · '+(!file.size?'文件为空':file.size>20*1024*1024?'单个文件不能超过 20 MB':'支持 '+f.accept))
+ if(!file.size||!f.accept.split(',').includes(ext)||file.size>(k==='filmFile'?50:20)*1024*1024){
+ f.value='';return notify('error','文件未添加',file.name+' · '+(!file.size?'文件为空':file.size>(k==='filmFile'?50:20)*1024*1024?'单个文件不能超过 '+(k==='filmFile'?50:20)+' MB':'支持 '+f.accept))
  }
  if(ext==='.html'&&!confirm('仅导入团队审核过的独立 HTML。它会作为公开网页发布，可能执行脚本。'))return;
  
@@ -145,31 +143,35 @@ function draw(){
  }
 }
 function serialize(){
- const {english,...rest}=data;
- const values=new Set();
- function visit(x){if(typeof x==='string')values.add(x);else if(x&&typeof x==='object')Object.values(x).forEach(visit)}
- visit(rest);
- return JSON.stringify({...rest,english:Object.fromEntries(Object.entries(english).filter(([k])=>values.has(k)))},null,2)
+ return JSON.stringify(data,null,2);
 }
 $('#backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));a.download='content.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+let invalid17;
+function locate17(parent){
+ if(!invalid17)return;
+ const [k,i,field]=invalid17;
+ button(parent,'定位并修改',()=>{parent.closest('dialog')?.close();go17(k==='gallery'&&room(data[k][i])?'rooms':k,i);sheet.querySelector('[data-field="'+CSS.escape(field)+'"] :is(input,textarea,select)')?.focus()})
+}
 function validate(){
+ invalid17=null;
  for(const [section,t] of Object.entries(templates))for(const row of data[section]){
- for(const k of ['title','name','project','date','group','journal','year','short','category'])if(k in t&&!String(row[k]||'').trim())throw Error(sections[section]+' 第 '+(data[section].indexOf(row)+1)+' 项「'+titleOf(row)+'」请填写'+labels[k]);
+ for(const k of ['title','name','project','date','group','journal','year','short','category'])if(k in t&&!String(row[k]||'').trim()){invalid17=[section,data[section].indexOf(row),k];throw Error(sections[section]+' 第 '+(data[section].indexOf(row)+1)+' 项「'+titleOf(row)+'」请填写'+(labels[k]||k))}
+ invalid17=[section,data[section].indexOf(row),section==='projects'?'id':'photo'];
  if(section==='gallery'&&row.photo&&!/^\/(assets|media)\/[\w.\/-]+\.(png|jpe?g|gif|webp)$/i.test(row.photo))throw Error('请重新上传设备图片 · '+titleOf(row));
  if(['life','research','gallery'].includes(section)&&!row.photo)throw Error('请上传图片 · '+titleOf(row));
  if(section==='projects'&&!data.research.some(r=>r.id===row.id))throw Error('请为项目选择对应的研究方向');
  }
  
- if(!data.copy.email.includes('@'))throw Error('请检查联系邮箱')
+ invalid17=['copy',0,'email'];if(!data.copy.email.includes('@'))throw Error('请检查联系邮箱');invalid17=null
 }
 async function commit(){
- validate();
+ validate();await online17();
  const check=async()=>{if(await ref()!==head)throw Error('分支已有新提交。请导出备份并重新登录，核对后再发布。')};
  await check();
  const content=serialize(),tree=[{path:'docs/content.json',mode:'100644',type:'blob',content}];
  for(const [path,file] of media){
- if(!content.includes(JSON.stringify(path)))continue;
- report('info','正在上传 '+tree.length+' / '+[...media.keys()].filter(p=>content.includes(JSON.stringify(p))).length,file.name);
+ 
+ report('info','正在上传 '+tree.length+' / '+media.size,file.name);
  try{
  const encoded=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=()=>bad(reader.error);reader.readAsDataURL(file)});
  const blob=await git('blobs','POST',{content:encoded,encoding:'base64'});
@@ -177,34 +179,29 @@ async function commit(){
  }catch(e){throw Error(file.name+' 上传失败 · '+e.message)}
  }
  for(const row of data.gallery)if(media.has(row.photo)&&!tree.some(x=>x.path==='docs'+row.photo&&x.sha))throw Error('设备图片未加入提交 · '+titleOf(row));
+ report('info','正在提交','核对文件树');
  const next=await git('trees','POST',{base_tree:base,tree});
+ const written=await git('trees/'+next.sha+'?recursive=1');
+ if(written.truncated||tree.some(t=>!written.tree.some(w=>w.path===t.path&&(!t.sha||t.sha===w.sha))))throw Error('文件树验证失败');
+ for(const path of new Set(content.match(/\/(?:assets|media|tour)\/[\w./-]+\.(?:png|jpe?g|gif|webp|mp4|webm|html)/gi)||[]))if(!written.tree.some(w=>w.path==='docs'+path))throw Error('资源路径不存在 '+path);
  const c=await git('commits','POST',{message:'Update XMU 2D Lab website via CMS',tree:next.sha,parents:[head]});
  await check();
  await git('refs/heads/'+branch,'PATCH',{sha:c.sha,force:false});
- head=c.sha;base=next.sha;media.clear();dirty=false;identity();return c.sha
+ head=c.sha;base=next.sha;media.clear();dirty=false;published17();identity();return c.sha
 }
 $('#publish').onclick=async()=>{
- if(!dirty)return notify('info','暂无待发布的修改');
- if(!confirm('公开发布至 '+repo+' / '+branch+' 的 docs 目录？'))return;
- $('#work').inert=true;$('#logout').disabled=true;
+ if($('#publish').disabled)return;if(!dirty)return notify('info','暂无待发布的修改');
+ if(!confirm(summary17()+'\n公开发布至 '+repo+' / '+branch+' 的 docs 目录？'))return;
+ $('#bar').inert=true;$('#publish').disabled=true;$('#work').inert=true;$('#logout').disabled=true;
  try{
    report('info','正在发布','核对内容和 GitHub 分支版本…');
-   const paths=[...media.keys()].filter(p=>/\.(png|jpe?g|gif|webp)$/i.test(p)&&serialize().includes(JSON.stringify(p)));
+   const paths=[...media.keys()].filter(p=>/\.(png|jpe?g|gif|webp)$/i.test(p));
    const sha=await commit();
    report('success','✓ GitHub 提交成功',sha.slice(0,7)+' · 图片 '+paths.length+' 张，等待官网部署。');
    const a=el($('#status'),'a',' 查看提交 ↗');a.href='https://github.com/'+repo+'/commit/'+sha;a.target='_blank';a.rel='noopener';
-   if(location.protocol==='https:')void verifyLive(sha,JSON.stringify(JSON.parse(serialize())),paths,revision)
- }catch(e){report('error','发布未确认，修改已保留在本页',e.message+'。请勿关闭或刷新此页。')}
- finally{$('#work').inert=false;$('#logout').disabled=false}
+   if(['www.botianlab.com','botianlab.com','leobotian.github.io'].includes(location.hostname))void verifyLive(sha,JSON.stringify(JSON.parse(serialize())),paths,revision)
+ }catch(e){report('error','发布未确认，修改已保留在本页',e.message+'。请勿关闭或刷新此页。');locate17($('#notice'))}
+ finally{$('#bar').inert=false;$('#publish').disabled=false;$('#work').inert=false;$('#logout').disabled=false}
 };
 
 let atlasReady;
-async function loadAtlas(box){
- const slot=el(box,'div','载入统计模块…');
- const script=name=>new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=name+'?v=17';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
- if(!atlasReady){
-  const css=document.createElement('link');css.rel='stylesheet';css.href='dashboard.css?v=17';document.head.append(css);
-  atlasReady=Promise.all([script('places.js'),script('dashboard.js')])
- }
- try{await atlasReady;if(slot.isConnected){slot.textContent='';showStats(slot)}}catch{slot.textContent='统计模块加载失败，请检查文件并刷新。'}
-}

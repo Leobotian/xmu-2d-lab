@@ -1,66 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://analytics.botianlab.com; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>内容管理 · XMU 2D LAB</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172943;font:15px/1.65 system-ui,sans-serif}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#10294d;color:white;padding:18px 5vw;letter-spacing:.06em}a{color:inherit}header strong{margin-right:auto}main{max-width:1190px;margin:4vh auto;padding:0 20px}form,article,aside{background:white;border:1px solid #dde4ed;border-radius:16px;padding:clamp(16px,3vw,36px)}form{max-width:510px;margin:10vh auto 1rem}aside{padding:12px}h1,h2{margin:0 0 16px}p,small{color:#51637d}button,input,select,textarea{font:inherit;border:1px solid #ccd6e6;background:white;color:#173865;border-radius:8px;padding:9px 13px;max-width:100%}button{cursor:pointer}button:hover{background:#edf3ff}button.primary,button.active{background:#1753ba;color:white;border-color:transparent}button:disabled{opacity:.5;cursor:wait}input,textarea,select{width:100%;display:block;margin:5px 0 14px}textarea{resize:vertical}label{display:block;font-weight:600}label input,label textarea{font-weight:400}aside button{text-align:left;display:block;width:100%;border:none;margin-bottom:3px}#layout{display:grid;grid-template-columns:205px minmax(0,1fr);align-items:start;gap:20px}#status{padding:10px;color:#144c90;white-space:pre-wrap;overflow-wrap:anywhere}footer{position:sticky;bottom:0;background:#f3f5f9;padding:12px 0;box-shadow:0 -5px 20px #10294d0a}footer span{margin-right:auto}img{max-height:160px;max-width:100%}.field{border-top:1px solid #e7ebf0;padding-top:14px;margin-top:14px}.en{color:#375c93;font-size:14px}.danger{color:#ab3328}#status:empty{display:none}#status:not(:empty){background:#e5efff;border-radius:8px;margin:12px 0}
-@media(max-width:740px){#layout{display:block}aside{display:flex;overflow:auto;margin-bottom:15px}aside button{white-space:nowrap;width:auto}footer{gap:5px}}
-.pv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
-.pv-cards div{background:#f1f6ff;border-radius:14px;padding:18px;color:#34567c}
-.pv-cards strong{display:block;font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;color:#12459c}
-.pv-plot{overflow:auto}.pv-plot svg{display:block;width:100%;min-width:510px}.pv-plot circle:focus,.pv-plot circle:hover{stroke:#132b55;stroke-width:4px}
-.pv-tip{color:#1054af;font-weight:600;margin-top:16px}.pv-table{width:100%;text-align:right}.pv-table th{text-align:left}
-[hidden]{display:none!important}
-body{background:#f2f5fa;color:#142946;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-header{background:#0c2242;padding:17px max(4vw,18px);font-size:13px}
-header strong{font-size:16px;display:flex;align-items:center;gap:12px}
-header strong:before{content:"";display:block;width:19px;height:19px;border:2px solid #68c7ff;transform:rotate(30deg);border-radius:6px;box-shadow:inset 0 0 0 4px #0c2242,inset 0 0 0 6px #fff}
-header a{text-decoration:none}#logout{color:#fff;background:#ffffff12;border-color:#ffffff30}
-main{max-width:1440px;margin:22px auto;padding:0 clamp(12px,3vw,44px)}
-form,aside,article,footer{border:1px solid #dfe6f0;box-shadow:0 5px 20px #15345906;border-radius:18px}
-form{padding:36px;border-top:4px solid #245bd3}form small{letter-spacing:.2em;color:#2058c8;font-weight:700}
-article{min-width:0;padding:clamp(16px,2vw,32px)}
-h2{font-size:23px;letter-spacing:.02em}
-aside{padding:14px 10px;counter-reset:nav;position:sticky;top:14px;max-height:calc(100vh - 106px);overflow:auto}
-aside button{display:flex;align-items:center;gap:12px;color:#465e7d;padding:10px 12px;font-weight:500}
-aside button:before{counter-increment:nav;content:counter(nav,decimal-leading-zero);font:11px monospace;color:#8b9cb3}
-aside button.active{background:#e7f0ff;color:#154bb7;font-weight:700;box-shadow:inset 3px 0 #2462da}
-aside button.active:before{color:inherit}
-button,input,textarea,select{border-radius:10px;transition:background .15s,border-color .15s}
-input,textarea,select{background:#f7f9fc;border-color:#e2e9f2;padding:12px;margin:7px 0 12px}
-input:focus,textarea:focus,select:focus{background:white;outline:3px solid #e1edff;border-color:#6794ec}
-button.primary{background:#1b57c8;font-weight:600}button.primary:hover{background:#1143a5}
-#fields .field{padding:18px 0;margin:0;border-color:#e7eef7}
-.field:has(.en){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.field label{font-size:13px;color:#334d72}.field .en{color:#2766bd}
-.field input,.field textarea{font-size:15px;margin-bottom:0}.field img{border-radius:12px;margin:12px 0}
-#tools p,#status:not(:empty){font-size:13px;padding:10px 14px;border-radius:10px;background:#eaf1fc}
-footer{z-index:5;background:#fffffffa;padding:12px 18px;margin-top:16px;bottom:8px}
-#identity{font:12px monospace;color:#536c8b;overflow-wrap:anywhere}
-#layout:has(.atlas){grid-template-columns:205px minmax(0,1fr)}
-#fields .atlas .cards>div{border-radius:14px;padding:16px}
-#fields .atlas .cards strong{letter-spacing:-.035em;font-weight:700;margin-top:5px}
-#fields .atlas .panel{background:#fff;border-radius:16px}
-.atlas .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.duo section{min-width:0}
-.duo .bars{height:142px;display:flex;align-items:stretch;gap:4px;background:repeating-linear-gradient(to top,#dee7f3 0 1px,transparent 1px 33.33%)}
-.duo .bar{flex:1;min-width:0;display:flex;align-items:end;justify-content:center;cursor:crosshair}
-.duo .bar i{background:linear-gradient(#508aff,#2357cd);width:85%;max-width:34px;border-radius:5px 5px 0 0}
-.duo section+section .bar i{background:linear-gradient(#44c5bd,#088487)}
-.duo .bar:hover,.duo .bar:focus{background:#1f6de612}
-.duo .readout{color:#234778;font-size:13px;min-height:32px;font-weight:600}
-.duo .axis{display:flex;justify-content:space-between;color:#607699;font-size:12px;padding-top:7px}
-@media(max-width:960px){.atlas .duo,.field:has(.en){grid-template-columns:1fr}}
-@media(max-width:740px){aside{position:static}aside button{flex:none}aside button:before{display:none}form{padding:20px}footer span{width:100%}footer button{font-size:12px}header strong{font-size:14px}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://analytics.botianlab.com; script-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
-#notice:not(:empty){position:fixed;z-index:30;right:16px;bottom:90px;width:min(430px,calc(100vw - 32px));padding:16px 42px 16px 18px;border:1px solid #cfdef3;border-left:4px solid #2662ca;border-radius:14px;box-shadow:0 12px 42px #10294d26;background:#f3f8ff;color:#163c76;overflow-wrap:anywhere;pointer-events:auto}
-#notice.success:not(:empty){background:#edfdf6;color:#006548;border-color:#59bd97}
-#notice.error:not(:empty){background:#fff4f1;color:#9e281b;border-color:#de6d53}
-#notice button{position:absolute;right:6px;top:7px;background:transparent;color:inherit;border:0;padding:4px 8px}
-#notice strong,#notice small{display:block}#notice small{margin-top:4px;font-size:13px}
-#status.error:not(:empty){background:#fff0ee;color:#a22918}
-#status.success:not(:empty){background:#e3f8ee;color:#006548}
-</style>
-<header><strong>XMU 2D LAB　/　内容管理</strong><a href="./" target="_blank" rel="noopener">查看官网 ↗</a><button hidden id="logout">退出登录</button></header>
+<link rel="stylesheet" href="console.css"><title>XMU 2D LAB · Console</title>
+<header><strong>XMU 2D LAB <em>Console</em></strong><div id="bar"></div><a href="./" target="_blank" rel="noopener">查看官网 ↗</a><button hidden id="logout">退出登录</button></header>
 <main>
 <form id="login"><small>GITHUB PAGES</small><h1>管理员登录</h1>
 <label>GitHub 仓库<input required id="repo" value="Leobotian/xmu-2d-lab" pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+"></label>
@@ -69,6 +11,6 @@ footer{z-index:5;background:#fffffffa;padding:12px 18px;margin-top:16px;bottom:8
 <p>请仅授权目标仓库的 Contents 读写权限。令牌仅用于本页与 GitHub 通信，刷新或退出后需重新输入。</p>
 <button class="primary">登录并读取最新版本</button>　<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建令牌 ↗</a></form>
 <div id="notice" role="status" aria-live="polite"></div><div id="status" role="status"></div>
-<section hidden id="work"><div id="layout"><aside></aside><article><h2></h2><div id="tools"></div><div id="fields"></div></article></div>
+<section hidden id="work"><div id="layout"><aside></aside><article><div id="stage"></div><div id="sheet"><h2></h2><div id="tools"></div><div id="fields"></div></div></article></div>
 <footer><span id="identity"></span><button id="backup">导出内容 JSON</button><button class="primary" id="publish">发布到 GitHub</button></footer></section>
-<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=22"></script></html>
+<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=170"></script><script src="console.js"></script></html>
