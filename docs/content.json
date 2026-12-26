@@ -215,17 +215,6 @@
       "school": "物理科学与技术学院"
     },
     {
-      "id": "jiang-xiaoxiang",
-      "name": "江晓翔",
-      "info": "2024 级物理系拔尖班本科生",
-      "topic": "分子束外延（MBE）材料生长",
-      "source": "",
-      "photo": "/assets/people/jiang-xiaoxiang.webp",
-      "group": "本科生",
-      "bio": "",
-      "school": "物理科学与技术学院"
-    },
-    {
       "id": "wang-xinyan",
       "name": "王鑫彦",
       "info": "2024 级物理系拔尖班本科生",
@@ -890,9 +879,9 @@
     "AI自主实验室": "AI Autonomous Laboratory",
     "材料生长 → 结构表征 → 器件制备 → 性能测试": "Materials growth → Structural characterization → Device fabrication → Performance testing",
     "首页": "Home",
-    "研究方向": "News",
-    "论文成果": "Research",
-    "新闻": "Publications",
+    "研究方向": "Research",
+    "论文成果": "Publications",
+    "新闻": "News",
     "加入我们": "Join us",
     "实验设备": "Facilities",
     "团队风采": "Lab life",
