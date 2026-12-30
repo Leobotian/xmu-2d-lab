@@ -67,7 +67,7 @@ $('#login').onsubmit=async ev=>{
  }catch(e){token='';statusText('登录失败 · '+e.message)}finally{btn.disabled=false}
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-$('#logout').onclick=()=>{if(!dirty||confirm('退出后本机仍保留草稿，继续？')){dirty=false;token='';location.reload()}};
+$('#logout').onclick=async()=>{if(!dirty||confirm('退出后本机仍保留草稿，继续？')){dirty=false;token='';stats17=null;try{await call18('/session/logout')}catch{alert('已清除管理登录，统计会话注销未确认。共用设备请清除本站 Cookie。')}location.reload()}};
 function mark(){revision++;dirty=true;changed17();identity();$('#notice')?.replaceChildren()}
 function identity(){$('#identity').textContent=user+' · '+repo+' / '+branch+(dirty?' · 未发布':'')}
 function el(parent,tag,text,cls){const a=document.createElement(tag);a.textContent=text||'';a.className=cls||'';parent.append(a);return a}
@@ -125,6 +125,7 @@ function fields17(){
    a.oninput=()=>{obj.category=a.value.trim();if(en)en.value=data.english[obj.category]||'';mark()};
  }
  if(['photo','logo','labFile','filmFile'].includes(k)){
+ if(k==='labFile'){a.readOnly=true;el(wrap,'p','三维导览保留原版，新的 HTML 需通过仓库代码审核。');continue}
  const image=['photo','logo'].includes(k);
  if(image&&value){const img=el(wrap,'img');img.src=media.has(value)?URL.createObjectURL(media.get(value)):'.'+value}
  if(image){button(wrap,'从资源库选择',()=>picker17(path=>{a.value=path;sync();draw()}));button(wrap,'本地上传',()=>upload17(path=>{a.value=path;sync();draw()}));continue}
@@ -165,7 +166,7 @@ function validate(){
  invalid17=['copy',0,'email'];if(!data.copy.email.includes('@'))throw Error('请检查联系邮箱');invalid17=null
 }
 async function commit(){
- validate();await online17();
+ validate();await validateUpload18();await online17();
  const check=async()=>{if(await ref()!==head)throw Error('分支已有新提交。请导出备份并重新登录，核对后再发布。')};
  await check();
  const content=serialize(),tree=[{path:'docs/content.json',mode:'100644',type:'blob',content}];
@@ -205,3 +206,22 @@ $('#publish').onclick=async()=>{
 };
 
 let atlasReady;
+
+async function verifyFile18(path,file){
+ const match=/^\/(?:assets\/equipment|media)\/[a-f0-9-]{36}\.(jpg|jpeg|png|gif|webp|mp4|webm)$/i.exec(path);
+ if(!match)throw Error('仅可发布 CMS 生成的图片或视频路径');
+ const ext=match[1].toLowerCase().replace('jpeg','jpg'),video=['mp4','webm'].includes(ext);
+ if(!file.size||file.size>(video?50:20)*1048576)throw Error('文件大小不符合要求');
+ const bytes=new Uint8Array(await file.slice(0,32).arrayBuffer()),h=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+ const type=h.startsWith('ffd8ff')?'jpg':h.startsWith('89504e470d0a1a0a')?'png':/^47494638(37|39)61/.test(h)?'gif':/^52494646........57454250/.test(h)?'webp':/^........66747970/.test(h)?'mp4':h.startsWith('1a45dfa3')?'webm':'';
+ if(!type||ext!==type)throw Error('真实格式与扩展名不符');
+ const u=URL.createObjectURL(file);
+ try{if(video){const v=document.createElement('video');v.preload='metadata';await new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('视频解析超时')),12000);v.onloadedmetadata=()=>{clearTimeout(timer);v.videoWidth&&v.videoHeight?ok():no(Error('缺少视频画面'))};v.onerror=()=>{clearTimeout(timer);no(Error('视频无法解码'))};v.src=u})}
+ else{const im=new Image();im.src=u;await im.decode();if(!im.naturalWidth||im.naturalHeight*im.naturalWidth>50000000)throw Error('不支持此图片尺寸')}}
+ finally{URL.revokeObjectURL(u)}
+}
+async function validateUpload18(){
+ if(data.copy.labFile!==baseline.copy.labFile)throw Error('三维实验室代码请通过仓库审核更新');
+ if(media.size>60||Array.from(media.values()).reduce((s,f)=>s+f.size,0)>100*1048576)throw Error('每次发布最多 60 个文件，总计 100 MB');
+ for(const [p,f] of media)try{await verifyFile18(p,f)}catch(e){throw Error((f.name||p)+' · '+e.message)}
+}
