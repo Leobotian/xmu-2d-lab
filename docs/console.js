@@ -110,7 +110,7 @@ async function render17(){
  try{
  if(!code17){const entries=demo?offline17.code:Object.fromEntries(await Promise.all(['index.html','styles.css','intl.js','load.js','model.js','site.js','publications.js','lattice.js','reel.js','ui.json'].map(async k=>{const r=await fetch(k);if(!r.ok)throw Error(k);return [k,await r.text()]})));code17=entries}
  if(id!==serial17||!box.isConnected)return;
- const c=code17,source=c['index.html'].replace(/<script>[\s\S]*?<\/script>/g,'').replace(/<link[^>]*>/g,'').replace('</head>','<style>'+c['styles.css']+' [data-map]:hover{outline:2px solid #4688ff!important;cursor:pointer}[data-pick]{outline:3px solid #2456c4!important}</style></head>');
+ const c=code17,source=c['index.html'].replace(/<meta data-public18[^>]*>/g,'').replace(/<script[^>]+src=[^>]*><\/script>/g,'').replace(/<script>[\s\S]*?<\/script>/g,'').replace(/<link[^>]*>/g,'').replace('</head>','<style>'+c['styles.css']+' [data-map]:hover{outline:2px solid #4688ff!important;cursor:pointer}[data-pick]{outline:3px solid #2456c4!important}</style></head>');
  const old=$('#frame17');if(old)scroll17=old.contentWindow.scrollY;
  box.replaceChildren();const f=el(box,'iframe');f.id='frame17';f.title='官网草稿预览';f.sandbox='allow-scripts allow-same-origin';const z=zoom17||Math.min(1,box.clientWidth/width17);
  f.style.cssText='width:'+width17+'px;height:'+Math.max(520,box.clientHeight/z-2)+'px;transform:scale('+z+')';
@@ -197,6 +197,39 @@ function upload17(done,initial=[]){
 let stats17,range17='recent',startDate17,endDate17,last17;
 async function analytics17(root){
  const slot=div(root);slot.className='pulse';
- if(!atlasReady)atlasReady=demo?Promise.resolve():Promise.all(['places.js','dashboard.js','charts17.js'].map(src=>new Promise((ok,no)=>{const s=el(document.head,'script');s.onload=ok;s.onerror=no;s.src=src})));
- try{await atlasReady;if(slot.isConnected){slot.className='';paintStats17(slot)}}catch(e){slot.className='';el(slot,'p','载入失败 '+e.message);btn(slot,'刷新',()=>location.reload())}
+ if(!atlasReady)atlasReady=demo?Promise.resolve():Promise.all(['places.js','dashboard.js','charts18.js'].map(src=>new Promise((ok,no)=>{const s=el(document.head,'script');s.onload=ok;s.onerror=no;s.src=src+'?v=180'})));
+ try{await atlasReady;if(slot.isConnected){slot.className='';if(stats17&&Date.now()<expires18)paintStats17(slot);else await load18(slot)}}catch(e){slot.className='';el(slot,'p','载入失败 '+e.message);btn(slot,'刷新',()=>location.reload())}
+}
+
+const analyticsHost18='https://analytics.botianlab.com';
+async function call18(path,auth=false){
+ if(location.origin!=='https://www.botianlab.com'||repo!=='Leobotian/xmu-2d-lab')throw Error('请在正式域名使用指定仓库查看统计');
+ const post=path.startsWith('/session/');
+ const res=await fetch(analyticsHost18+path,{method:post?'POST':'GET',headers:post?{'X-Lab-Request':'18',...(auth?{Authorization:'Bearer '+token}:{})}:{},credentials:'include',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!res.ok)throw Error(({401:'会话未建立，请检查令牌或浏览器 Cookie 设置',403:'该账号未通过仓库权限核验',413:'明细量超过上限',429:'请求过于频繁，请稍后重试'})[res.status]||'统计服务暂不可用 · '+res.status);
+ return res.status===204?null:res.json()
+}
+let inflight18,expires18=0;
+async function load18(root){
+ root.className='pulse';
+ try{
+ if(!inflight18)inflight18=(async()=>{
+ if(Date.now()>=expires18)expires18=(await call18('/session/login',true)).expires*1000;
+ const r=await call18('/insights?report=1');if(!r.days||!r.events)throw Error('统计响应异常');stats17=r;last17=new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'})
+ })().finally(()=>inflight18=null);
+ await inflight18
+ }catch(e){expires18=0;stats17=null;last17=e.message}
+ if(root.isConnected){root.className='';paintStats17(root)}
+}
+function actions18(root,controls){
+ btn(controls,'刷新统计',()=>load18(root));
+ el(controls,'small',stats17?'北京时间 · 更新于 '+last17:(last17||'统计未连接'));
+ if(!stats17)return;
+ const mobile=el(controls,'a','手机视图 ↗');mobile.href=analyticsHost18+'/insights';mobile.target='_blank';mobile.rel='noopener noreferrer';
+ btn(controls,'手机授权',async()=>{
+ const d=modal17('手机只读授权');
+ el(d,'p','链接仅能使用一次，3 分钟内有效。打开后可查看 7 天统计，无权修改网站。请只发送给获准查看的人。');
+ try{const {link}=await call18('/session/ticket');const b=btn(d,'复制一次性链接',async()=>{try{await navigator.clipboard.writeText(link);b.textContent='已复制，请发送到手机'}catch{const a=el(d,'input');a.value=link;a.readOnly=true;a.select()}});setTimeout(()=>d.close(),180000)}catch(e){el(d,'p',e.message)}
+ });
+ btn(controls,'撤销手机授权',async()=>{if(confirm('让全部手机只读会话和未使用链接失效？'))try{await call18('/session/revoke');notify('success','手机授权已撤销')}catch(e){notify('error',e.message)}})
 }
