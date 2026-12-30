@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://analytics.botianlab.com; script-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://analytics.botianlab.com; script-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
 <link rel="stylesheet" href="console.css"><title>XMU 2D LAB · Console</title>
 <header><strong>XMU 2D LAB <em>Console</em></strong><div id="bar"></div><a href="./" target="_blank" rel="noopener">查看官网 ↗</a><button hidden id="logout">退出登录</button></header>
@@ -8,9 +8,9 @@
 <label>GitHub 仓库<input required id="repo" value="Leobotian/xmu-2d-lab" pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+"></label>
 <label>发布分支<input required id="branch" value="main" pattern="[A-Za-z0-9_.\-]+"></label>
 <label>GitHub 细粒度访问令牌<input id="key" required type="password" autocomplete="off" placeholder="github_pat_…"></label>
-<p>请仅授权目标仓库的 Contents 读写权限。令牌仅用于本页与 GitHub 通信，刷新或退出后需重新输入。</p>
+<p>请仅授权目标仓库的 Contents 读写权限。登录时令牌也经课题组统计服务向 GitHub 核验仓库写权限，服务不保存令牌。共享设备请在结束时退出。</p>
 <button class="primary">登录并读取最新版本</button>　<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建令牌 ↗</a></form>
 <div id="notice" role="status" aria-live="polite"></div><div id="status" role="status"></div>
 <section hidden id="work"><div id="layout"><aside></aside><article><div id="stage"></div><div id="sheet"><h2></h2><div id="tools"></div><div id="fields"></div></div></article></div>
 <footer><span id="identity"></span><button id="backup">导出内容 JSON</button><button class="primary" id="publish">发布到 GitHub</button></footer></section>
-<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=170"></script><script src="console.js"></script></html>
+<p><a href="./index.html#/privacy" target="_blank" rel="noopener">隐私政策 | Privacy Policy</a></p></main><script src="metrics.js?v=20"></script><script src="admin.js?v=180"></script><script src="console.js?v=180"></script></html>
